@@ -26,6 +26,30 @@ describe('provider adapters', () => {
     expect((thrown as Error).message).not.toContain('secret-coingecko-key-123456789');
   });
 
+  it('constructs the documented CoinGecko trades-range URL from the API root', async () => {
+    let requestedUrl = '';
+    const client = new CoinGeckoClient({
+      apiKey: 'secret',
+      baseUrl: 'https://pro-api.coingecko.com/api/v3',
+      fetchImpl: async (url) => {
+        requestedUrl = String(url);
+        return new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } });
+      }
+    });
+
+    await client.tokenTradesRange({
+      mint: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+      from: new Date('2026-12-01T00:00:00Z'),
+      to: new Date('2026-12-01T00:30:00Z'),
+      cursor: 'cursor-1',
+      perPage: 300
+    });
+
+    expect(requestedUrl).toContain('https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/trades/range');
+    expect(requestedUrl).toContain('cursor=cursor-1');
+    expect(requestedUrl).not.toContain('/onchain/networks/solana/onchain/');
+  });
+
   it('rejects future CoinGecko ranges before making a request', async () => {
     let called = false;
     const client = new CoinGeckoClient({

@@ -23,7 +23,7 @@ export async function createStore(config: ApiRuntimeConfig): Promise<Store> {
     await store.init();
     return store;
   }
-  if (kind === 'file') {
+  if (kind === 'file' || kind === 'json') {
     return new JsonFileStore(config.storeFile ?? path.resolve(process.cwd(), 'apps/api/data/whogotout-store.json'));
   }
   return new MemoryStore();
