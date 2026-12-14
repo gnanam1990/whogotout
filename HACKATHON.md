@@ -41,7 +41,7 @@ A token can touch a spectacular price while many buyers still have their capital
 |---|---|
 | Public app | <https://gnanam1990.github.io/whogotout/> (static synthetic rehearsal) |
 | Repository | <https://github.com/gnanam1990/whogotout> |
-| Immutable implementation checkpoint | Pending final release commit/tag |
+| Immutable implementation checkpoint | `v0.1.0` release tag for the verified synthetic-rehearsal implementation |
 | Evidence case and report revision | Synthetic rehearsal only; live case pending credentials and reconciliation |
 | Demo recording | Pending |
 | Submission confirmation | Pending |
