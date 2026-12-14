@@ -76,7 +76,7 @@ Copy `.env.example` to `.env` for local development. The example deliberately co
 |---|---|
 | `PORT` | API port, default `8787` |
 | `PUBLIC_WEB_ORIGIN` | Allowed web origin for API responses |
-| `WHOGOTOUT_STORE` | `memory`, `json`, or `postgres` |
+| `WHOGOTOUT_STORE` | `memory`, `json`/`file`, or `postgres` |
 | `DATABASE_URL` | PostgreSQL connection string when using the postgres store |
 | `COINGECKO_API_KEY` | Analyst-or-higher CoinGecko key for live range scans |
 | `COINGECKO_API_BASE` | CoinGecko Onchain API base URL |
@@ -89,7 +89,7 @@ Copy `.env.example` to `.env` for local development. The example deliberately co
 npm run verify:fixture   # independent offline fixture arithmetic
 npm run lint             # ESLint
 npm run typecheck        # strict TypeScript in all workspaces
-npm test                 # 46 unit/API tests
+npm test                 # 48 unit/API tests
 npm run build            # core, API, and web production builds
 npm run test:e2e         # 7 Chromium journeys including WCAG/mobile checks
 ```

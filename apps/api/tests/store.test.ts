@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { DEMO_MINT } from '@whogotout/core';
-import { JsonFileStore, type CaseRecord } from '../src/index.js';
+import { createStore, JsonFileStore, type CaseRecord } from '../src/index.js';
 
 const tempDirs: string[] = [];
 
@@ -51,5 +51,20 @@ describe('stores', () => {
     await expect(store.createCase(caseRecord('case-b', 'hash-b'), 'idem-a')).rejects.toMatchObject({
       code: 'idempotency_conflict'
     });
+  });
+
+  it('accepts json as a documented file-store alias', async () => {
+    const directory = await mkdtemp(path.join(os.tmpdir(), 'whogotout-store-'));
+    tempDirs.push(directory);
+    const store = await createStore({
+      port: 8787,
+      publicWebOrigin: 'http://localhost:5173',
+      serveStatic: false,
+      environment: 'test',
+      storeKind: 'json',
+      storeFile: path.join(directory, 'store.json')
+    });
+
+    expect(store).toBeInstanceOf(JsonFileStore);
   });
 });
