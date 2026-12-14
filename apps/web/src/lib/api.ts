@@ -10,6 +10,7 @@ import {
 } from '@whogotout/core';
 
 const API_BASE = import.meta.env.DEV ? '/api' : '';
+const STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === 'true';
 const DAY_REPORT_ID = 'report-synthetic-24h-r1';
 const WEEK_REPORT_ID = 'report-synthetic-7d-r1';
 
@@ -71,15 +72,30 @@ async function parseJson(response: Response): Promise<unknown> {
   }
 }
 
+function offlineDemoCase(): CreateCaseResponse {
+  return {
+    case: {
+      caseId: DEMO_CASE_ID,
+      status: 'ready',
+      verificationType: 'manual',
+      coverageNotes: ['Offline synthetic rehearsal fallback.'],
+      reportIds: [DAY_REPORT_ID, WEEK_REPORT_ID]
+    },
+    statusPath: `/v1/cases/${DEMO_CASE_ID}`
+  };
+}
+
 export async function fetchReport(reportId: string): Promise<ReplayReport> {
-  try {
-    const response = await fetch(`${API_BASE}/v1/reports/${encodeURIComponent(reportId)}`);
-    if (response.ok) return (await parseJson(response)) as ReplayReport;
-    if (!getOfflineReports().has(reportId)) {
-      throw new ApiError('Report not found', response.status);
+  if (!STATIC_DEMO) {
+    try {
+      const response = await fetch(`${API_BASE}/v1/reports/${encodeURIComponent(reportId)}`);
+      if (response.ok) return (await parseJson(response)) as ReplayReport;
+      if (!getOfflineReports().has(reportId)) {
+        throw new ApiError('Report not found', response.status);
+      }
+    } catch (error) {
+      if (!getOfflineReports().has(reportId)) throw error;
     }
-  } catch (error) {
-    if (!getOfflineReports().has(reportId)) throw error;
   }
 
   const offline = getOfflineReports().get(reportId);
@@ -88,6 +104,7 @@ export async function fetchReport(reportId: string): Promise<ReplayReport> {
 }
 
 export async function createCase(payload: { mint: string; sourceTime: string; sourceUrl?: string }): Promise<CreateCaseResponse> {
+  if (STATIC_DEMO && payload.mint === DEMO_MINT) return offlineDemoCase();
   try {
     const response = await fetch(`${API_BASE}/v1/cases`, {
       method: 'POST',
@@ -101,16 +118,7 @@ export async function createCase(payload: { mint: string; sourceTime: string; so
     return body;
   } catch (error) {
     if (payload.mint !== DEMO_MINT) throw error;
-    return {
-      case: {
-        caseId: DEMO_CASE_ID,
-        status: 'ready',
-        verificationType: 'manual',
-        coverageNotes: ['Offline synthetic rehearsal fallback.'],
-        reportIds: [DAY_REPORT_ID, WEEK_REPORT_ID]
-      },
-      statusPath: `/v1/cases/${DEMO_CASE_ID}`
-    };
+    return offlineDemoCase();
   }
 }
 
