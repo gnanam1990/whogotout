@@ -14,10 +14,11 @@
     "generate:fixture": "node scripts/generate-fixture-module.mjs",
     "lint": "eslint .",
     "start:api": "node apps/api/dist/index.js",
+    "pretest": "npm run build -w @whogotout/core",
     "test": "vitest run",
     "test:e2e": "npm run build && playwright test",
     "test:watch": "vitest",
-    "typecheck": "npm run typecheck -w @whogotout/core && npm run typecheck -w @whogotout/api && npm run typecheck -w @whogotout/web",
+    "typecheck": "npm run build -w @whogotout/core && npm run typecheck -w @whogotout/core && npm run typecheck -w @whogotout/api && npm run typecheck -w @whogotout/web",
     "verify": "npm run lint && npm run typecheck && npm run test && npm run build",
     "verify:fixture": "python verify_fixture.py"
   },
