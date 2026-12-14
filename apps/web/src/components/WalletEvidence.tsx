@@ -35,10 +35,10 @@ export function WalletEvidence({ report, snapshot, walletId, currentTime }: Wall
         <>
           <p className="explanation">{explainWalletAccounting(snap.accounting)}</p>
           <dl className="evidence-metrics">
-            <div><dt>Cumulative spent</dt><dd>{formatSol(snap.accounting.purchasedLamports)} SOL</dd></div>
-            <div><dt>Cumulative returned</dt><dd>{formatSol(snap.accounting.proceedsLamports)} SOL</dd></div>
+            <div><dt>Cumulative spent</dt><dd>{formatSol(snap.accounting.purchasedLamports)}</dd></div>
+            <div><dt>Cumulative returned</dt><dd>{formatSol(snap.accounting.proceedsLamports)}</dd></div>
             <div><dt>Inventory</dt><dd>{snap.accounting.inventoryUnits} units</dd></div>
-            <div><dt>Net profit</dt><dd>{formatSol(snap.accounting.netProfitLamports)} SOL</dd></div>
+            <div><dt>Net profit</dt><dd>{formatSol(snap.accounting.netProfitLamports)}</dd></div>
             <div><dt>Recovery multiple</dt><dd>{snap.accounting.recoveryMultiple ?? 'Not recovered'}</dd></div>
             <div><dt>Last state change</dt><dd>{snap.accounting.lastStateChangeSecond !== undefined && snap.accounting.lastStateChangeSecond !== null ? formatElapsed(snap.accounting.lastStateChangeSecond) : '—'}</dd></div>
           </dl>

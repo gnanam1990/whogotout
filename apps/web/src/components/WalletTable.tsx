@@ -53,8 +53,8 @@ export function WalletTable({ report, snapshot, currentTime, selectedWalletId, o
                   </th>
                   <td>{row.firstBuyElapsedSeconds === null ? '—' : formatElapsed(row.firstBuyElapsedSeconds)}</td>
                   <td>{accounting ? <StateBadge state={accounting.state} /> : <StateBadge state="pending" />}</td>
-                  <td>{accounting ? `${formatSol(accounting.purchasedLamports)} SOL` : '—'}</td>
-                  <td>{accounting ? `${formatSol(accounting.proceedsLamports)} SOL` : '—'}</td>
+                  <td>{accounting ? `${formatSol(accounting.purchasedLamports)}` : '—'}</td>
+                  <td>{accounting ? `${formatSol(accounting.proceedsLamports)}` : '—'}</td>
                   <td>{accounting ? `${accounting.inventoryUnits} units` : '—'}</td>
                   <td>{accounting?.firstRecoverySecond !== undefined && accounting?.firstRecoverySecond !== null ? formatElapsed(accounting.firstRecoverySecond) : '—'}</td>
                 </tr>

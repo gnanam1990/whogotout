@@ -52,6 +52,20 @@ export function StartScreen({ navigate }: { navigate: Navigate }) {
     <main className="start-shell">
       <section className="hero-panel" aria-labelledby="start-title">
         <div className="giant-word" aria-hidden="true">WhoGotOut</div>
+        <div className="orbit-badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <path id="orbit-circle" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+            </defs>
+            <circle className="orbit-disc" cx="60" cy="60" r="25" />
+            <text className="orbit-center" x="60" y="60">100</text>
+            <g className="orbit-ring">
+              <text className="orbit-text">
+                <textPath href="#orbit-circle">EXACT ARITHMETIC · 100 OBSERVED WALLETS · NO HERO WORSHIP ·</textPath>
+              </text>
+            </g>
+          </svg>
+        </div>
         <div className="hero-content">
           <div className="logo-row">
             <span className="logo-mark" aria-hidden="true">W</span>
