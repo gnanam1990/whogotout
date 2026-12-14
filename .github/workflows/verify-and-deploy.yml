@@ -85,8 +85,18 @@ jobs:
           VITE_BASE_PATH: /whogotout/
           VITE_STATIC_DEMO: 'true'
 
-      - name: Add SPA fallback
-        run: cp apps/web/dist/index.html apps/web/dist/404.html
+      - name: Add SPA fallback and documented report routes
+        run: |
+          cp apps/web/dist/index.html apps/web/dist/404.html
+          for route in \
+            reports/report-synthetic-24h-r1 \
+            reports/report-synthetic-24h-r1/share \
+            reports/report-synthetic-7d-r1 \
+            reports/report-synthetic-7d-r1/share
+          do
+            mkdir -p "apps/web/dist/$route"
+            cp apps/web/dist/index.html "apps/web/dist/$route/index.html"
+          done
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v4
