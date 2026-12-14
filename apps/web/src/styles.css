@@ -4,6 +4,9 @@
   --accent: #d9301c;
   --accent-ink: #fffaf1;
   --accent-text: #a92717;
+  --font-display: 'Newsreader Variable', Newsreader, Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --bg: var(--main);
   --surface: color-mix(in srgb, var(--main) 52%, #fff);
   --surface-strong: color-mix(in srgb, var(--main) 82%, #fff);
@@ -24,7 +27,7 @@
   --radius-sm: 12px;
   --shadow-soft: 0 22px 60px color-mix(in srgb, var(--second) 14%, transparent);
   --shadow-small: 0 8px 24px color-mix(in srgb, var(--second) 10%, transparent);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
 }
 
 * {
@@ -73,8 +76,11 @@ p {
 h1,
 h2,
 h3 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 640;
   text-wrap: balance;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.018em;
 }
 
 p,
@@ -186,10 +192,12 @@ table,
   position: absolute;
   left: -18px;
   bottom: -38px;
+  font-family: var(--font-display);
   font-size: clamp(5.5rem, 15vw, 13rem);
-  font-weight: 950;
-  letter-spacing: -0.09em;
-  opacity: 0.07;
+  font-style: italic;
+  font-weight: 560;
+  letter-spacing: -0.06em;
+  opacity: 0.08;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -214,9 +222,10 @@ table,
 .eyebrow {
   margin: 0 0 7px;
   color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 900;
-  letter-spacing: 0.14em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -233,11 +242,12 @@ table,
 
 .hero-panel h1 em {
   color: var(--main);
-  font-style: normal;
+  font-style: italic;
+  font-weight: 560;
   text-decoration: underline;
   text-decoration-color: var(--accent);
-  text-decoration-thickness: 0.09em;
-  text-underline-offset: 0.12em;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.14em;
 }
 
 .hero-copy {
@@ -369,6 +379,8 @@ table,
   border-radius: var(--radius-sm);
   background: var(--surface-strong);
   color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
   transition-property: border-color, box-shadow, background-color;
   transition-duration: 150ms;
 }
@@ -467,8 +479,10 @@ table,
 
 .stat-card span {
   display: block;
+  font-family: var(--font-mono);
   font-size: 2.3rem;
-  font-weight: 950;
+  font-weight: 700;
+  letter-spacing: -0.04em;
   line-height: 1;
 }
 
@@ -507,9 +521,10 @@ table,
 .checkpoint-switch span {
   padding: 0 10px;
   color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -520,7 +535,9 @@ table,
   border-radius: 999px;
   background: transparent;
   cursor: pointer;
-  font-weight: 850;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
   transition-property: background-color, color, transform;
   transition-duration: 150ms;
 }
@@ -573,8 +590,10 @@ table,
 }
 
 .price-readout span:first-child {
+  font-family: var(--font-mono);
   font-size: 1.55rem;
-  font-weight: 950;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .muted {
@@ -617,8 +636,32 @@ table,
 .peak-marker text,
 .axis-label {
   fill: var(--muted);
-  font-size: 13px;
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.price-area {
+  fill: color-mix(in srgb, var(--second) 8%, transparent);
+}
+
+.axis-label.axis-y {
+  font-size: 10.5px;
+  text-anchor: end;
+}
+
+.cost-reference line {
+  stroke: color-mix(in srgb, var(--second) 42%, transparent);
+  stroke-dasharray: 3 5;
+  stroke-width: 1.2;
+}
+
+.cost-reference text {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 650;
+  text-anchor: end;
 }
 
 .axis-label.end {
@@ -645,9 +688,10 @@ table,
 
 .time-display {
   flex: 1;
+  font-family: var(--font-mono);
   font-size: clamp(1.25rem, 2vw, 1.8rem);
-  font-weight: 950;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
 .speed-control {
@@ -706,7 +750,10 @@ table,
 
 .current-summary strong {
   display: block;
+  font-family: var(--font-mono);
   font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1;
 }
 
@@ -811,7 +858,8 @@ table,
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
 }
 
 th,
@@ -827,8 +875,9 @@ thead th {
   top: 0;
   z-index: 1;
   background: var(--surface-deep);
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -866,8 +915,9 @@ tbody tr.selected-row {
   min-height: 26px;
   padding: 2px 9px;
   border-radius: 999px;
+  font-family: var(--font-body);
   font-size: 0.73rem;
-  font-weight: 900;
+  font-weight: 800;
 }
 
 .state-closed_profit { background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success); }
@@ -926,15 +976,18 @@ tbody tr.selected-row {
 
 .evidence-metrics dt {
   color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 900;
-  letter-spacing: 0.07em;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
 .evidence-metrics dd {
   margin: 5px 0 0;
-  font-weight: 900;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
 }
 
 .evidence-actions {
@@ -1009,7 +1062,10 @@ tbody tr.selected-row {
 
 .share-stats strong {
   display: block;
+  font-family: var(--font-mono);
   font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
 .share-stats span {
@@ -1167,7 +1223,7 @@ tbody tr.selected-row {
 }
 
 .share-shell > .secondary-action {
-  align-self: start;
+  justify-self: start;
 }
 
 .price-card,
@@ -1178,6 +1234,81 @@ tbody tr.selected-row {
 .current-summary,
 .cinema-main-column > * {
   min-width: 0;
+}
+
+.chip-button {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.orbit-badge {
+  position: absolute;
+  top: clamp(18px, 3.5vw, 44px);
+  right: clamp(18px, 3.5vw, 52px);
+  z-index: 1;
+  width: clamp(104px, 11vw, 148px);
+  pointer-events: none;
+}
+
+.orbit-badge svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.orbit-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-spin 26s linear infinite;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-text {
+  fill: color-mix(in srgb, var(--main) 74%, transparent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+}
+
+.orbit-disc {
+  fill: var(--accent);
+  stroke: color-mix(in srgb, var(--main) 30%, transparent);
+  stroke-width: 1;
+}
+
+.orbit-center {
+  fill: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.table-scroll.compact table {
+  font-size: 0.78rem;
+}
+
+.table-scroll.compact th,
+.table-scroll.compact td {
+  padding: 9px 10px;
+}
+
+@media (max-width: 720px) {
+  .orbit-badge {
+    width: 88px;
+    top: 14px;
+    right: 14px;
+  }
 }
 
 @media (max-width: 720px) {

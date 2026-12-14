@@ -16,7 +16,7 @@ export function SharePage({ report, navigate }: { report: ReplayReport; navigate
 
   return (
     <main className="share-shell">
-      <button type="button" className="secondary-action small" onClick={() => navigate(`/reports/${report.reportId}`)}>Back to replay</button>
+      <button type="button" className="secondary-action small" onClick={() => navigate(`/reports/${report.reportId}`)}>← Back to replay</button>
       <section className="share-card" aria-labelledby="share-title">
         <p className="eyebrow">Shareable outcome card</p>
         <h1 id="share-title" data-testid="share-headline">
