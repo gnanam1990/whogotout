@@ -1,0 +1,20 @@
+export class HttpError extends Error {
+  status: number;
+  code: string;
+
+  constructor(status: number, code: string, message: string) {
+    super(message);
+    this.name = 'HttpError';
+    this.status = status;
+    this.code = code;
+  }
+}
+
+export function errorBody(code: string, message: string) {
+  return {
+    error: {
+      code,
+      message
+    }
+  };
+}
