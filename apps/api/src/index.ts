@@ -5,6 +5,7 @@ import { createApiServer } from './server.js';
 import { JsonFileStore, MemoryStore, type Store } from './store.js';
 import { PostgresStore } from './postgresStore.js';
 
+export * from './ask.js';
 export * from './config.js';
 export * from './demo.js';
 export * from './errors.js';

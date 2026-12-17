@@ -1,5 +1,5 @@
 import type { ReplayReport, ReplaySnapshot } from '@whogotout/core';
-import { compactWalletId, formatElapsed, formatSol } from '../lib/format';
+import { compactWalletId, formatElapsed, formatSol, scoped } from '../lib/format';
 import { StateBadge } from './StateBadge';
 
 interface WalletTableProps {
@@ -8,21 +8,24 @@ interface WalletTableProps {
   currentTime: number;
   selectedWalletId: string;
   onSelect: (walletId: string) => void;
+  /** Prefix for ids and test ids when the table is shown a second time. */
+  scope?: string;
 }
 
-export function WalletTable({ report, snapshot, currentTime, selectedWalletId, onSelect }: WalletTableProps) {
+export function WalletTable({ report, snapshot, currentTime, selectedWalletId, onSelect, scope }: WalletTableProps) {
   const snapshotRows = new Map(snapshot.wallets.map((wallet) => [wallet.walletId, wallet]));
   const totalsAgree = snapshot.enteredCount === snapshot.totalStateCount;
+  const titleId = scoped('wallet-table-title', scope);
 
   return (
-    <section className="table-panel" aria-labelledby="wallet-table-title">
+    <section className="table-panel" aria-labelledby={titleId}>
       <div className="section-heading-row">
         <div>
           <p className="eyebrow">Accessible replay table</p>
-          <h2 id="wallet-table-title">Same accounting, row by row</h2>
+          <h2 id={titleId}>Same accounting, row by row</h2>
         </div>
-        <div className="totals-audit" data-testid="state-total-check">
-          {totalsAgree ? 'Totals agree' : 'Totals mismatch'} · <span data-testid="current-state-total">{snapshot.totalStateCount}</span> classified of <span data-testid="current-entered-count">{snapshot.enteredCount}</span> entered
+        <div className="totals-audit" data-testid={scoped('state-total-check', scope)}>
+          {totalsAgree ? 'Totals agree' : 'Totals mismatch'} · <span data-testid={scoped('current-state-total', scope)}>{snapshot.totalStateCount}</span> classified of <span data-testid={scoped('current-entered-count', scope)}>{snapshot.enteredCount}</span> entered
         </div>
       </div>
       <div className="table-scroll" tabIndex={0} aria-label="Scrollable wallet accounting table">

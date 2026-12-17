@@ -1,0 +1,2008 @@
+[
+  {
+    "reportId": "report-synthetic-24h-r1",
+    "question": "How many of the first 100 buyers got their money back by 24 hours?",
+    "events": [
+      {
+        "event": "facts",
+        "data": {
+          "facts": {
+            "reportId": "report-synthetic-24h-r1",
+            "atSeconds": 86400,
+            "summary": {
+              "id": "summary",
+              "reportId": "report-synthetic-24h-r1",
+              "atSeconds": 86400,
+              "atLabel": "24 hours",
+              "sampleSize": 100,
+              "enteredCount": 100,
+              "pendingCount": 0,
+              "recoveredCount": 22,
+              "closedProfitCount": 12,
+              "unresolvedCount": 10,
+              "hundredXCount": 0,
+              "synthetic": true,
+              "verificationType": "manual",
+              "clamped": false
+            },
+            "states": [
+              {
+                "state": "closed_profit",
+                "count": 12,
+                "walletIds": [
+                  "W001",
+                  "W002",
+                  "W003",
+                  "W004",
+                  "W005",
+                  "W006",
+                  "W007",
+                  "W008",
+                  "W009",
+                  "W010",
+                  "W011",
+                  "W012"
+                ]
+              },
+              {
+                "state": "closed_even",
+                "count": 2,
+                "walletIds": [
+                  "W013",
+                  "W014"
+                ]
+              },
+              {
+                "state": "closed_loss",
+                "count": 36,
+                "walletIds": [
+                  "W015",
+                  "W016",
+                  "W017",
+                  "W018",
+                  "W019",
+                  "W020",
+                  "W021",
+                  "W022",
+                  "W023",
+                  "W024",
+                  "W025",
+                  "W026",
+                  "W027",
+                  "W028",
+                  "W029",
+                  "W030",
+                  "W031",
+                  "W032",
+                  "W033",
+                  "W034",
+                  "W035",
+                  "W036",
+                  "W037",
+                  "W038",
+                  "W039",
+                  "W040",
+                  "W041",
+                  "W042",
+                  "W043",
+                  "W044",
+                  "W045",
+                  "W046",
+                  "W047",
+                  "W048",
+                  "W049",
+                  "W050"
+                ]
+              },
+              {
+                "state": "open_recovered",
+                "count": 8,
+                "walletIds": [
+                  "W051",
+                  "W052",
+                  "W053",
+                  "W054",
+                  "W055",
+                  "W056",
+                  "W057",
+                  "W058"
+                ]
+              },
+              {
+                "state": "open_outstanding",
+                "count": 32,
+                "walletIds": [
+                  "W059",
+                  "W060",
+                  "W061",
+                  "W062",
+                  "W063",
+                  "W064",
+                  "W065",
+                  "W066",
+                  "W067",
+                  "W068",
+                  "W069",
+                  "W070",
+                  "W071",
+                  "W072",
+                  "W073",
+                  "W074",
+                  "W075",
+                  "W076",
+                  "W077",
+                  "W078",
+                  "W079",
+                  "W080",
+                  "W081",
+                  "W082",
+                  "W083",
+                  "W084",
+                  "W085",
+                  "W086",
+                  "W087",
+                  "W088",
+                  "W089",
+                  "W090"
+                ]
+              },
+              {
+                "state": "unresolved",
+                "count": 10,
+                "walletIds": [
+                  "W091",
+                  "W092",
+                  "W093",
+                  "W094",
+                  "W095",
+                  "W096",
+                  "W097",
+                  "W098",
+                  "W099",
+                  "W100"
+                ]
+              }
+            ],
+            "groups": [
+              {
+                "key": "first-30s",
+                "label": "First 30 seconds",
+                "entered": 2,
+                "recovered": 2,
+                "closedProfit": 2,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "next-270s",
+                "label": "Next 4.5 minutes",
+                "entered": 25,
+                "recovered": 12,
+                "closedProfit": 10,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "remaining-1500s",
+                "label": "Remaining 25 minutes",
+                "entered": 73,
+                "recovered": 8,
+                "closedProfit": 0,
+                "stuck": 32,
+                "unresolved": 10
+              }
+            ],
+            "wallet": null,
+            "askedWalletId": null,
+            "market": {
+              "id": "price",
+              "synthetic": true,
+              "peakMultiple": 100,
+              "peakElapsedSeconds": 3600,
+              "attribution": "Synthetic rehearsal chart. Live market views must display CoinGecko attribution."
+            },
+            "checkpointTarget": null,
+            "actions": [
+              "OpenWallet"
+            ]
+          },
+          "digest": "fnv1a-1aaae5a4",
+          "mode": "replay"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "root = Answer(\"recovered\", [headline, stateChip, walletDots, note])\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "headline = Headline(\"summary\")\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "stateChip = StateChip(\"unresolved\")\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "walletDots = WalletDots()\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "note = Note(\"recovered_meaning\")"
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "mode": "replay",
+          "intent": "recovered",
+          "program": "root = Answer(\"recovered\", [headline, stateChip, walletDots, note])\nheadline = Headline(\"summary\")\nstateChip = StateChip(\"unresolved\")\nwalletDots = WalletDots()\nnote = Note(\"recovered_meaning\")"
+        }
+      }
+    ]
+  },
+  {
+    "reportId": "report-synthetic-24h-r1",
+    "question": "Show me who is still stuck",
+    "events": [
+      {
+        "event": "facts",
+        "data": {
+          "facts": {
+            "reportId": "report-synthetic-24h-r1",
+            "atSeconds": 86400,
+            "summary": {
+              "id": "summary",
+              "reportId": "report-synthetic-24h-r1",
+              "atSeconds": 86400,
+              "atLabel": "24 hours",
+              "sampleSize": 100,
+              "enteredCount": 100,
+              "pendingCount": 0,
+              "recoveredCount": 22,
+              "closedProfitCount": 12,
+              "unresolvedCount": 10,
+              "hundredXCount": 0,
+              "synthetic": true,
+              "verificationType": "manual",
+              "clamped": false
+            },
+            "states": [
+              {
+                "state": "closed_profit",
+                "count": 12,
+                "walletIds": [
+                  "W001",
+                  "W002",
+                  "W003",
+                  "W004",
+                  "W005",
+                  "W006",
+                  "W007",
+                  "W008",
+                  "W009",
+                  "W010",
+                  "W011",
+                  "W012"
+                ]
+              },
+              {
+                "state": "closed_even",
+                "count": 2,
+                "walletIds": [
+                  "W013",
+                  "W014"
+                ]
+              },
+              {
+                "state": "closed_loss",
+                "count": 36,
+                "walletIds": [
+                  "W015",
+                  "W016",
+                  "W017",
+                  "W018",
+                  "W019",
+                  "W020",
+                  "W021",
+                  "W022",
+                  "W023",
+                  "W024",
+                  "W025",
+                  "W026",
+                  "W027",
+                  "W028",
+                  "W029",
+                  "W030",
+                  "W031",
+                  "W032",
+                  "W033",
+                  "W034",
+                  "W035",
+                  "W036",
+                  "W037",
+                  "W038",
+                  "W039",
+                  "W040",
+                  "W041",
+                  "W042",
+                  "W043",
+                  "W044",
+                  "W045",
+                  "W046",
+                  "W047",
+                  "W048",
+                  "W049",
+                  "W050"
+                ]
+              },
+              {
+                "state": "open_recovered",
+                "count": 8,
+                "walletIds": [
+                  "W051",
+                  "W052",
+                  "W053",
+                  "W054",
+                  "W055",
+                  "W056",
+                  "W057",
+                  "W058"
+                ]
+              },
+              {
+                "state": "open_outstanding",
+                "count": 32,
+                "walletIds": [
+                  "W059",
+                  "W060",
+                  "W061",
+                  "W062",
+                  "W063",
+                  "W064",
+                  "W065",
+                  "W066",
+                  "W067",
+                  "W068",
+                  "W069",
+                  "W070",
+                  "W071",
+                  "W072",
+                  "W073",
+                  "W074",
+                  "W075",
+                  "W076",
+                  "W077",
+                  "W078",
+                  "W079",
+                  "W080",
+                  "W081",
+                  "W082",
+                  "W083",
+                  "W084",
+                  "W085",
+                  "W086",
+                  "W087",
+                  "W088",
+                  "W089",
+                  "W090"
+                ]
+              },
+              {
+                "state": "unresolved",
+                "count": 10,
+                "walletIds": [
+                  "W091",
+                  "W092",
+                  "W093",
+                  "W094",
+                  "W095",
+                  "W096",
+                  "W097",
+                  "W098",
+                  "W099",
+                  "W100"
+                ]
+              }
+            ],
+            "groups": [
+              {
+                "key": "first-30s",
+                "label": "First 30 seconds",
+                "entered": 2,
+                "recovered": 2,
+                "closedProfit": 2,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "next-270s",
+                "label": "Next 4.5 minutes",
+                "entered": 25,
+                "recovered": 12,
+                "closedProfit": 10,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "remaining-1500s",
+                "label": "Remaining 25 minutes",
+                "entered": 73,
+                "recovered": 8,
+                "closedProfit": 0,
+                "stuck": 32,
+                "unresolved": 10
+              }
+            ],
+            "wallet": null,
+            "askedWalletId": null,
+            "market": {
+              "id": "price",
+              "synthetic": true,
+              "peakMultiple": 100,
+              "peakElapsedSeconds": 3600,
+              "attribution": "Synthetic rehearsal chart. Live market views must display CoinGecko attribution."
+            },
+            "checkpointTarget": null,
+            "actions": [
+              "OpenWallet"
+            ]
+          },
+          "digest": "fnv1a-1aaae5a4",
+          "mode": "replay"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "root = Answer(\"stuck\", [stateChip, walletRows, walletDots, note])\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "stateChip = StateChip(\"open_outstanding\")\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "walletRows = WalletRows(\"open_outstanding\", @OpenWallet(\"W059\"))\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "walletDots = WalletDots(\"open_outstanding\")\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "note = Note(\"stuck_meaning\")"
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "mode": "replay",
+          "intent": "stuck",
+          "program": "root = Answer(\"stuck\", [stateChip, walletRows, walletDots, note])\nstateChip = StateChip(\"open_outstanding\")\nwalletRows = WalletRows(\"open_outstanding\", @OpenWallet(\"W059\"))\nwalletDots = WalletDots(\"open_outstanding\")\nnote = Note(\"stuck_meaning\")"
+        }
+      }
+    ]
+  },
+  {
+    "reportId": "report-synthetic-24h-r1",
+    "question": "Open wallet W014",
+    "events": [
+      {
+        "event": "facts",
+        "data": {
+          "facts": {
+            "reportId": "report-synthetic-24h-r1",
+            "atSeconds": 86400,
+            "summary": {
+              "id": "summary",
+              "reportId": "report-synthetic-24h-r1",
+              "atSeconds": 86400,
+              "atLabel": "24 hours",
+              "sampleSize": 100,
+              "enteredCount": 100,
+              "pendingCount": 0,
+              "recoveredCount": 22,
+              "closedProfitCount": 12,
+              "unresolvedCount": 10,
+              "hundredXCount": 0,
+              "synthetic": true,
+              "verificationType": "manual",
+              "clamped": false
+            },
+            "states": [
+              {
+                "state": "closed_profit",
+                "count": 12,
+                "walletIds": [
+                  "W001",
+                  "W002",
+                  "W003",
+                  "W004",
+                  "W005",
+                  "W006",
+                  "W007",
+                  "W008",
+                  "W009",
+                  "W010",
+                  "W011",
+                  "W012"
+                ]
+              },
+              {
+                "state": "closed_even",
+                "count": 2,
+                "walletIds": [
+                  "W013",
+                  "W014"
+                ]
+              },
+              {
+                "state": "closed_loss",
+                "count": 36,
+                "walletIds": [
+                  "W015",
+                  "W016",
+                  "W017",
+                  "W018",
+                  "W019",
+                  "W020",
+                  "W021",
+                  "W022",
+                  "W023",
+                  "W024",
+                  "W025",
+                  "W026",
+                  "W027",
+                  "W028",
+                  "W029",
+                  "W030",
+                  "W031",
+                  "W032",
+                  "W033",
+                  "W034",
+                  "W035",
+                  "W036",
+                  "W037",
+                  "W038",
+                  "W039",
+                  "W040",
+                  "W041",
+                  "W042",
+                  "W043",
+                  "W044",
+                  "W045",
+                  "W046",
+                  "W047",
+                  "W048",
+                  "W049",
+                  "W050"
+                ]
+              },
+              {
+                "state": "open_recovered",
+                "count": 8,
+                "walletIds": [
+                  "W051",
+                  "W052",
+                  "W053",
+                  "W054",
+                  "W055",
+                  "W056",
+                  "W057",
+                  "W058"
+                ]
+              },
+              {
+                "state": "open_outstanding",
+                "count": 32,
+                "walletIds": [
+                  "W059",
+                  "W060",
+                  "W061",
+                  "W062",
+                  "W063",
+                  "W064",
+                  "W065",
+                  "W066",
+                  "W067",
+                  "W068",
+                  "W069",
+                  "W070",
+                  "W071",
+                  "W072",
+                  "W073",
+                  "W074",
+                  "W075",
+                  "W076",
+                  "W077",
+                  "W078",
+                  "W079",
+                  "W080",
+                  "W081",
+                  "W082",
+                  "W083",
+                  "W084",
+                  "W085",
+                  "W086",
+                  "W087",
+                  "W088",
+                  "W089",
+                  "W090"
+                ]
+              },
+              {
+                "state": "unresolved",
+                "count": 10,
+                "walletIds": [
+                  "W091",
+                  "W092",
+                  "W093",
+                  "W094",
+                  "W095",
+                  "W096",
+                  "W097",
+                  "W098",
+                  "W099",
+                  "W100"
+                ]
+              }
+            ],
+            "groups": [
+              {
+                "key": "first-30s",
+                "label": "First 30 seconds",
+                "entered": 2,
+                "recovered": 2,
+                "closedProfit": 2,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "next-270s",
+                "label": "Next 4.5 minutes",
+                "entered": 25,
+                "recovered": 12,
+                "closedProfit": 10,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "remaining-1500s",
+                "label": "Remaining 25 minutes",
+                "entered": 73,
+                "recovered": 8,
+                "closedProfit": 0,
+                "stuck": 32,
+                "unresolved": 10
+              }
+            ],
+            "wallet": {
+              "walletId": "W014",
+              "rank": 14,
+              "entered": true,
+              "state": "closed_even",
+              "firstBuyElapsedSeconds": 154,
+              "purchasedLamports": "1000000000",
+              "proceedsLamports": "1000000000",
+              "netProfitLamports": "0",
+              "inventoryUnits": "0",
+              "explanation": "Sales have returned 1.00 SOL of 1.00 SOL spent. The position is closed."
+            },
+            "askedWalletId": "W014",
+            "market": {
+              "id": "price",
+              "synthetic": true,
+              "peakMultiple": 100,
+              "peakElapsedSeconds": 3600,
+              "attribution": "Synthetic rehearsal chart. Live market views must display CoinGecko attribution."
+            },
+            "checkpointTarget": null,
+            "actions": [
+              "OpenWallet"
+            ]
+          },
+          "digest": "fnv1a-34f232a6",
+          "mode": "replay"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "root = Answer(\"wallet\", [walletReceipt, stateChip, note])\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "walletReceipt = WalletReceipt(\"W014\", @OpenWallet(\"W014\"))\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "stateChip = StateChip(\"closed_even\")\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "note = Note(\"wallet_receipt\")"
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "mode": "replay",
+          "intent": "wallet",
+          "program": "root = Answer(\"wallet\", [walletReceipt, stateChip, note])\nwalletReceipt = WalletReceipt(\"W014\", @OpenWallet(\"W014\"))\nstateChip = StateChip(\"closed_even\")\nnote = Note(\"wallet_receipt\")"
+        }
+      }
+    ]
+  },
+  {
+    "reportId": "report-synthetic-24h-r1",
+    "question": "Did early buyers do better than late ones?",
+    "events": [
+      {
+        "event": "facts",
+        "data": {
+          "facts": {
+            "reportId": "report-synthetic-24h-r1",
+            "atSeconds": 86400,
+            "summary": {
+              "id": "summary",
+              "reportId": "report-synthetic-24h-r1",
+              "atSeconds": 86400,
+              "atLabel": "24 hours",
+              "sampleSize": 100,
+              "enteredCount": 100,
+              "pendingCount": 0,
+              "recoveredCount": 22,
+              "closedProfitCount": 12,
+              "unresolvedCount": 10,
+              "hundredXCount": 0,
+              "synthetic": true,
+              "verificationType": "manual",
+              "clamped": false
+            },
+            "states": [
+              {
+                "state": "closed_profit",
+                "count": 12,
+                "walletIds": [
+                  "W001",
+                  "W002",
+                  "W003",
+                  "W004",
+                  "W005",
+                  "W006",
+                  "W007",
+                  "W008",
+                  "W009",
+                  "W010",
+                  "W011",
+                  "W012"
+                ]
+              },
+              {
+                "state": "closed_even",
+                "count": 2,
+                "walletIds": [
+                  "W013",
+                  "W014"
+                ]
+              },
+              {
+                "state": "closed_loss",
+                "count": 36,
+                "walletIds": [
+                  "W015",
+                  "W016",
+                  "W017",
+                  "W018",
+                  "W019",
+                  "W020",
+                  "W021",
+                  "W022",
+                  "W023",
+                  "W024",
+                  "W025",
+                  "W026",
+                  "W027",
+                  "W028",
+                  "W029",
+                  "W030",
+                  "W031",
+                  "W032",
+                  "W033",
+                  "W034",
+                  "W035",
+                  "W036",
+                  "W037",
+                  "W038",
+                  "W039",
+                  "W040",
+                  "W041",
+                  "W042",
+                  "W043",
+                  "W044",
+                  "W045",
+                  "W046",
+                  "W047",
+                  "W048",
+                  "W049",
+                  "W050"
+                ]
+              },
+              {
+                "state": "open_recovered",
+                "count": 8,
+                "walletIds": [
+                  "W051",
+                  "W052",
+                  "W053",
+                  "W054",
+                  "W055",
+                  "W056",
+                  "W057",
+                  "W058"
+                ]
+              },
+              {
+                "state": "open_outstanding",
+                "count": 32,
+                "walletIds": [
+                  "W059",
+                  "W060",
+                  "W061",
+                  "W062",
+                  "W063",
+                  "W064",
+                  "W065",
+                  "W066",
+                  "W067",
+                  "W068",
+                  "W069",
+                  "W070",
+                  "W071",
+                  "W072",
+                  "W073",
+                  "W074",
+                  "W075",
+                  "W076",
+                  "W077",
+                  "W078",
+                  "W079",
+                  "W080",
+                  "W081",
+                  "W082",
+                  "W083",
+                  "W084",
+                  "W085",
+                  "W086",
+                  "W087",
+                  "W088",
+                  "W089",
+                  "W090"
+                ]
+              },
+              {
+                "state": "unresolved",
+                "count": 10,
+                "walletIds": [
+                  "W091",
+                  "W092",
+                  "W093",
+                  "W094",
+                  "W095",
+                  "W096",
+                  "W097",
+                  "W098",
+                  "W099",
+                  "W100"
+                ]
+              }
+            ],
+            "groups": [
+              {
+                "key": "first-30s",
+                "label": "First 30 seconds",
+                "entered": 2,
+                "recovered": 2,
+                "closedProfit": 2,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "next-270s",
+                "label": "Next 4.5 minutes",
+                "entered": 25,
+                "recovered": 12,
+                "closedProfit": 10,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "remaining-1500s",
+                "label": "Remaining 25 minutes",
+                "entered": 73,
+                "recovered": 8,
+                "closedProfit": 0,
+                "stuck": 32,
+                "unresolved": 10
+              }
+            ],
+            "wallet": null,
+            "askedWalletId": null,
+            "market": {
+              "id": "price",
+              "synthetic": true,
+              "peakMultiple": 100,
+              "peakElapsedSeconds": 3600,
+              "attribution": "Synthetic rehearsal chart. Live market views must display CoinGecko attribution."
+            },
+            "checkpointTarget": null,
+            "actions": [
+              "OpenWallet"
+            ]
+          },
+          "digest": "fnv1a-1aaae5a4",
+          "mode": "replay"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "root = Answer(\"groups\", [entryGroupCompare, headline, note])\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "entryGroupCompare = EntryGroupCompare([\"first-30s\", \"next-270s\", \"remaining-1500s\"])\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "headline = Headline(\"summary\")\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "note = Note(\"groups_meaning\")"
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "mode": "replay",
+          "intent": "groups",
+          "program": "root = Answer(\"groups\", [entryGroupCompare, headline, note])\nentryGroupCompare = EntryGroupCompare([\"first-30s\", \"next-270s\", \"remaining-1500s\"])\nheadline = Headline(\"summary\")\nnote = Note(\"groups_meaning\")"
+        }
+      }
+    ]
+  },
+  {
+    "reportId": "report-synthetic-7d-r1",
+    "question": "How many of the first 100 buyers got their money back by 24 hours?",
+    "events": [
+      {
+        "event": "facts",
+        "data": {
+          "facts": {
+            "reportId": "report-synthetic-7d-r1",
+            "atSeconds": 86400,
+            "summary": {
+              "id": "summary",
+              "reportId": "report-synthetic-7d-r1",
+              "atSeconds": 86400,
+              "atLabel": "24 hours",
+              "sampleSize": 100,
+              "enteredCount": 100,
+              "pendingCount": 0,
+              "recoveredCount": 22,
+              "closedProfitCount": 12,
+              "unresolvedCount": 10,
+              "hundredXCount": 0,
+              "synthetic": true,
+              "verificationType": "manual",
+              "clamped": false
+            },
+            "states": [
+              {
+                "state": "closed_profit",
+                "count": 12,
+                "walletIds": [
+                  "W001",
+                  "W002",
+                  "W003",
+                  "W004",
+                  "W005",
+                  "W006",
+                  "W007",
+                  "W008",
+                  "W009",
+                  "W010",
+                  "W011",
+                  "W012"
+                ]
+              },
+              {
+                "state": "closed_even",
+                "count": 2,
+                "walletIds": [
+                  "W013",
+                  "W014"
+                ]
+              },
+              {
+                "state": "closed_loss",
+                "count": 36,
+                "walletIds": [
+                  "W015",
+                  "W016",
+                  "W017",
+                  "W018",
+                  "W019",
+                  "W020",
+                  "W021",
+                  "W022",
+                  "W023",
+                  "W024",
+                  "W025",
+                  "W026",
+                  "W027",
+                  "W028",
+                  "W029",
+                  "W030",
+                  "W031",
+                  "W032",
+                  "W033",
+                  "W034",
+                  "W035",
+                  "W036",
+                  "W037",
+                  "W038",
+                  "W039",
+                  "W040",
+                  "W041",
+                  "W042",
+                  "W043",
+                  "W044",
+                  "W045",
+                  "W046",
+                  "W047",
+                  "W048",
+                  "W049",
+                  "W050"
+                ]
+              },
+              {
+                "state": "open_recovered",
+                "count": 8,
+                "walletIds": [
+                  "W051",
+                  "W052",
+                  "W053",
+                  "W054",
+                  "W055",
+                  "W056",
+                  "W057",
+                  "W058"
+                ]
+              },
+              {
+                "state": "open_outstanding",
+                "count": 32,
+                "walletIds": [
+                  "W059",
+                  "W060",
+                  "W061",
+                  "W062",
+                  "W063",
+                  "W064",
+                  "W065",
+                  "W066",
+                  "W067",
+                  "W068",
+                  "W069",
+                  "W070",
+                  "W071",
+                  "W072",
+                  "W073",
+                  "W074",
+                  "W075",
+                  "W076",
+                  "W077",
+                  "W078",
+                  "W079",
+                  "W080",
+                  "W081",
+                  "W082",
+                  "W083",
+                  "W084",
+                  "W085",
+                  "W086",
+                  "W087",
+                  "W088",
+                  "W089",
+                  "W090"
+                ]
+              },
+              {
+                "state": "unresolved",
+                "count": 10,
+                "walletIds": [
+                  "W091",
+                  "W092",
+                  "W093",
+                  "W094",
+                  "W095",
+                  "W096",
+                  "W097",
+                  "W098",
+                  "W099",
+                  "W100"
+                ]
+              }
+            ],
+            "groups": [
+              {
+                "key": "first-30s",
+                "label": "First 30 seconds",
+                "entered": 2,
+                "recovered": 2,
+                "closedProfit": 2,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "next-270s",
+                "label": "Next 4.5 minutes",
+                "entered": 25,
+                "recovered": 12,
+                "closedProfit": 10,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "remaining-1500s",
+                "label": "Remaining 25 minutes",
+                "entered": 73,
+                "recovered": 8,
+                "closedProfit": 0,
+                "stuck": 32,
+                "unresolved": 10
+              }
+            ],
+            "wallet": null,
+            "askedWalletId": null,
+            "market": {
+              "id": "price",
+              "synthetic": true,
+              "peakMultiple": 100,
+              "peakElapsedSeconds": 3600,
+              "attribution": "Synthetic rehearsal chart. Live market views must display CoinGecko attribution."
+            },
+            "checkpointTarget": null,
+            "actions": [
+              "OpenWallet"
+            ]
+          },
+          "digest": "fnv1a-808987cc",
+          "mode": "replay"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "root = Answer(\"recovered\", [headline, stateChip, walletDots, note])\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "headline = Headline(\"summary\")\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "stateChip = StateChip(\"unresolved\")\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "walletDots = WalletDots()\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "note = Note(\"recovered_meaning\")"
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "mode": "replay",
+          "intent": "recovered",
+          "program": "root = Answer(\"recovered\", [headline, stateChip, walletDots, note])\nheadline = Headline(\"summary\")\nstateChip = StateChip(\"unresolved\")\nwalletDots = WalletDots()\nnote = Note(\"recovered_meaning\")"
+        }
+      }
+    ]
+  },
+  {
+    "reportId": "report-synthetic-7d-r1",
+    "question": "Show me who is still stuck",
+    "events": [
+      {
+        "event": "facts",
+        "data": {
+          "facts": {
+            "reportId": "report-synthetic-7d-r1",
+            "atSeconds": 604800,
+            "summary": {
+              "id": "summary",
+              "reportId": "report-synthetic-7d-r1",
+              "atSeconds": 604800,
+              "atLabel": "7 days",
+              "sampleSize": 100,
+              "enteredCount": 100,
+              "pendingCount": 0,
+              "recoveredCount": 32,
+              "closedProfitCount": 22,
+              "unresolvedCount": 10,
+              "hundredXCount": 0,
+              "synthetic": true,
+              "verificationType": "manual",
+              "clamped": false
+            },
+            "states": [
+              {
+                "state": "closed_profit",
+                "count": 22,
+                "walletIds": [
+                  "W001",
+                  "W002",
+                  "W003",
+                  "W004",
+                  "W005",
+                  "W006",
+                  "W007",
+                  "W008",
+                  "W009",
+                  "W010",
+                  "W011",
+                  "W012",
+                  "W051",
+                  "W052",
+                  "W053",
+                  "W054",
+                  "W055",
+                  "W056",
+                  "W057",
+                  "W058",
+                  "W059",
+                  "W060"
+                ]
+              },
+              {
+                "state": "closed_even",
+                "count": 2,
+                "walletIds": [
+                  "W013",
+                  "W014"
+                ]
+              },
+              {
+                "state": "closed_loss",
+                "count": 36,
+                "walletIds": [
+                  "W015",
+                  "W016",
+                  "W017",
+                  "W018",
+                  "W019",
+                  "W020",
+                  "W021",
+                  "W022",
+                  "W023",
+                  "W024",
+                  "W025",
+                  "W026",
+                  "W027",
+                  "W028",
+                  "W029",
+                  "W030",
+                  "W031",
+                  "W032",
+                  "W033",
+                  "W034",
+                  "W035",
+                  "W036",
+                  "W037",
+                  "W038",
+                  "W039",
+                  "W040",
+                  "W041",
+                  "W042",
+                  "W043",
+                  "W044",
+                  "W045",
+                  "W046",
+                  "W047",
+                  "W048",
+                  "W049",
+                  "W050"
+                ]
+              },
+              {
+                "state": "open_recovered",
+                "count": 8,
+                "walletIds": [
+                  "W061",
+                  "W062",
+                  "W063",
+                  "W064",
+                  "W065",
+                  "W066",
+                  "W067",
+                  "W068"
+                ]
+              },
+              {
+                "state": "open_outstanding",
+                "count": 22,
+                "walletIds": [
+                  "W069",
+                  "W070",
+                  "W071",
+                  "W072",
+                  "W073",
+                  "W074",
+                  "W075",
+                  "W076",
+                  "W077",
+                  "W078",
+                  "W079",
+                  "W080",
+                  "W081",
+                  "W082",
+                  "W083",
+                  "W084",
+                  "W085",
+                  "W086",
+                  "W087",
+                  "W088",
+                  "W089",
+                  "W090"
+                ]
+              },
+              {
+                "state": "unresolved",
+                "count": 10,
+                "walletIds": [
+                  "W091",
+                  "W092",
+                  "W093",
+                  "W094",
+                  "W095",
+                  "W096",
+                  "W097",
+                  "W098",
+                  "W099",
+                  "W100"
+                ]
+              }
+            ],
+            "groups": [
+              {
+                "key": "first-30s",
+                "label": "First 30 seconds",
+                "entered": 2,
+                "recovered": 2,
+                "closedProfit": 2,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "next-270s",
+                "label": "Next 4.5 minutes",
+                "entered": 25,
+                "recovered": 12,
+                "closedProfit": 10,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "remaining-1500s",
+                "label": "Remaining 25 minutes",
+                "entered": 73,
+                "recovered": 18,
+                "closedProfit": 10,
+                "stuck": 22,
+                "unresolved": 10
+              }
+            ],
+            "wallet": null,
+            "askedWalletId": null,
+            "market": {
+              "id": "price",
+              "synthetic": true,
+              "peakMultiple": 100,
+              "peakElapsedSeconds": 3600,
+              "attribution": "Synthetic rehearsal chart. Live market views must display CoinGecko attribution."
+            },
+            "checkpointTarget": null,
+            "actions": [
+              "OpenWallet"
+            ]
+          },
+          "digest": "fnv1a-c93ebf14",
+          "mode": "replay"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "root = Answer(\"stuck\", [stateChip, walletRows, walletDots, note])\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "stateChip = StateChip(\"open_outstanding\")\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "walletRows = WalletRows(\"open_outstanding\", @OpenWallet(\"W069\"))\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "walletDots = WalletDots(\"open_outstanding\")\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "note = Note(\"stuck_meaning\")"
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "mode": "replay",
+          "intent": "stuck",
+          "program": "root = Answer(\"stuck\", [stateChip, walletRows, walletDots, note])\nstateChip = StateChip(\"open_outstanding\")\nwalletRows = WalletRows(\"open_outstanding\", @OpenWallet(\"W069\"))\nwalletDots = WalletDots(\"open_outstanding\")\nnote = Note(\"stuck_meaning\")"
+        }
+      }
+    ]
+  },
+  {
+    "reportId": "report-synthetic-7d-r1",
+    "question": "Open wallet W014",
+    "events": [
+      {
+        "event": "facts",
+        "data": {
+          "facts": {
+            "reportId": "report-synthetic-7d-r1",
+            "atSeconds": 604800,
+            "summary": {
+              "id": "summary",
+              "reportId": "report-synthetic-7d-r1",
+              "atSeconds": 604800,
+              "atLabel": "7 days",
+              "sampleSize": 100,
+              "enteredCount": 100,
+              "pendingCount": 0,
+              "recoveredCount": 32,
+              "closedProfitCount": 22,
+              "unresolvedCount": 10,
+              "hundredXCount": 0,
+              "synthetic": true,
+              "verificationType": "manual",
+              "clamped": false
+            },
+            "states": [
+              {
+                "state": "closed_profit",
+                "count": 22,
+                "walletIds": [
+                  "W001",
+                  "W002",
+                  "W003",
+                  "W004",
+                  "W005",
+                  "W006",
+                  "W007",
+                  "W008",
+                  "W009",
+                  "W010",
+                  "W011",
+                  "W012",
+                  "W051",
+                  "W052",
+                  "W053",
+                  "W054",
+                  "W055",
+                  "W056",
+                  "W057",
+                  "W058",
+                  "W059",
+                  "W060"
+                ]
+              },
+              {
+                "state": "closed_even",
+                "count": 2,
+                "walletIds": [
+                  "W013",
+                  "W014"
+                ]
+              },
+              {
+                "state": "closed_loss",
+                "count": 36,
+                "walletIds": [
+                  "W015",
+                  "W016",
+                  "W017",
+                  "W018",
+                  "W019",
+                  "W020",
+                  "W021",
+                  "W022",
+                  "W023",
+                  "W024",
+                  "W025",
+                  "W026",
+                  "W027",
+                  "W028",
+                  "W029",
+                  "W030",
+                  "W031",
+                  "W032",
+                  "W033",
+                  "W034",
+                  "W035",
+                  "W036",
+                  "W037",
+                  "W038",
+                  "W039",
+                  "W040",
+                  "W041",
+                  "W042",
+                  "W043",
+                  "W044",
+                  "W045",
+                  "W046",
+                  "W047",
+                  "W048",
+                  "W049",
+                  "W050"
+                ]
+              },
+              {
+                "state": "open_recovered",
+                "count": 8,
+                "walletIds": [
+                  "W061",
+                  "W062",
+                  "W063",
+                  "W064",
+                  "W065",
+                  "W066",
+                  "W067",
+                  "W068"
+                ]
+              },
+              {
+                "state": "open_outstanding",
+                "count": 22,
+                "walletIds": [
+                  "W069",
+                  "W070",
+                  "W071",
+                  "W072",
+                  "W073",
+                  "W074",
+                  "W075",
+                  "W076",
+                  "W077",
+                  "W078",
+                  "W079",
+                  "W080",
+                  "W081",
+                  "W082",
+                  "W083",
+                  "W084",
+                  "W085",
+                  "W086",
+                  "W087",
+                  "W088",
+                  "W089",
+                  "W090"
+                ]
+              },
+              {
+                "state": "unresolved",
+                "count": 10,
+                "walletIds": [
+                  "W091",
+                  "W092",
+                  "W093",
+                  "W094",
+                  "W095",
+                  "W096",
+                  "W097",
+                  "W098",
+                  "W099",
+                  "W100"
+                ]
+              }
+            ],
+            "groups": [
+              {
+                "key": "first-30s",
+                "label": "First 30 seconds",
+                "entered": 2,
+                "recovered": 2,
+                "closedProfit": 2,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "next-270s",
+                "label": "Next 4.5 minutes",
+                "entered": 25,
+                "recovered": 12,
+                "closedProfit": 10,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "remaining-1500s",
+                "label": "Remaining 25 minutes",
+                "entered": 73,
+                "recovered": 18,
+                "closedProfit": 10,
+                "stuck": 22,
+                "unresolved": 10
+              }
+            ],
+            "wallet": {
+              "walletId": "W014",
+              "rank": 14,
+              "entered": true,
+              "state": "closed_even",
+              "firstBuyElapsedSeconds": 154,
+              "purchasedLamports": "1000000000",
+              "proceedsLamports": "1000000000",
+              "netProfitLamports": "0",
+              "inventoryUnits": "0",
+              "explanation": "Sales have returned 1.00 SOL of 1.00 SOL spent. The position is closed."
+            },
+            "askedWalletId": "W014",
+            "market": {
+              "id": "price",
+              "synthetic": true,
+              "peakMultiple": 100,
+              "peakElapsedSeconds": 3600,
+              "attribution": "Synthetic rehearsal chart. Live market views must display CoinGecko attribution."
+            },
+            "checkpointTarget": null,
+            "actions": [
+              "OpenWallet"
+            ]
+          },
+          "digest": "fnv1a-e66f59d6",
+          "mode": "replay"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "root = Answer(\"wallet\", [walletReceipt, stateChip, note])\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "walletReceipt = WalletReceipt(\"W014\", @OpenWallet(\"W014\"))\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "stateChip = StateChip(\"closed_even\")\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "note = Note(\"wallet_receipt\")"
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "mode": "replay",
+          "intent": "wallet",
+          "program": "root = Answer(\"wallet\", [walletReceipt, stateChip, note])\nwalletReceipt = WalletReceipt(\"W014\", @OpenWallet(\"W014\"))\nstateChip = StateChip(\"closed_even\")\nnote = Note(\"wallet_receipt\")"
+        }
+      }
+    ]
+  },
+  {
+    "reportId": "report-synthetic-7d-r1",
+    "question": "Did early buyers do better than late ones?",
+    "events": [
+      {
+        "event": "facts",
+        "data": {
+          "facts": {
+            "reportId": "report-synthetic-7d-r1",
+            "atSeconds": 604800,
+            "summary": {
+              "id": "summary",
+              "reportId": "report-synthetic-7d-r1",
+              "atSeconds": 604800,
+              "atLabel": "7 days",
+              "sampleSize": 100,
+              "enteredCount": 100,
+              "pendingCount": 0,
+              "recoveredCount": 32,
+              "closedProfitCount": 22,
+              "unresolvedCount": 10,
+              "hundredXCount": 0,
+              "synthetic": true,
+              "verificationType": "manual",
+              "clamped": false
+            },
+            "states": [
+              {
+                "state": "closed_profit",
+                "count": 22,
+                "walletIds": [
+                  "W001",
+                  "W002",
+                  "W003",
+                  "W004",
+                  "W005",
+                  "W006",
+                  "W007",
+                  "W008",
+                  "W009",
+                  "W010",
+                  "W011",
+                  "W012",
+                  "W051",
+                  "W052",
+                  "W053",
+                  "W054",
+                  "W055",
+                  "W056",
+                  "W057",
+                  "W058",
+                  "W059",
+                  "W060"
+                ]
+              },
+              {
+                "state": "closed_even",
+                "count": 2,
+                "walletIds": [
+                  "W013",
+                  "W014"
+                ]
+              },
+              {
+                "state": "closed_loss",
+                "count": 36,
+                "walletIds": [
+                  "W015",
+                  "W016",
+                  "W017",
+                  "W018",
+                  "W019",
+                  "W020",
+                  "W021",
+                  "W022",
+                  "W023",
+                  "W024",
+                  "W025",
+                  "W026",
+                  "W027",
+                  "W028",
+                  "W029",
+                  "W030",
+                  "W031",
+                  "W032",
+                  "W033",
+                  "W034",
+                  "W035",
+                  "W036",
+                  "W037",
+                  "W038",
+                  "W039",
+                  "W040",
+                  "W041",
+                  "W042",
+                  "W043",
+                  "W044",
+                  "W045",
+                  "W046",
+                  "W047",
+                  "W048",
+                  "W049",
+                  "W050"
+                ]
+              },
+              {
+                "state": "open_recovered",
+                "count": 8,
+                "walletIds": [
+                  "W061",
+                  "W062",
+                  "W063",
+                  "W064",
+                  "W065",
+                  "W066",
+                  "W067",
+                  "W068"
+                ]
+              },
+              {
+                "state": "open_outstanding",
+                "count": 22,
+                "walletIds": [
+                  "W069",
+                  "W070",
+                  "W071",
+                  "W072",
+                  "W073",
+                  "W074",
+                  "W075",
+                  "W076",
+                  "W077",
+                  "W078",
+                  "W079",
+                  "W080",
+                  "W081",
+                  "W082",
+                  "W083",
+                  "W084",
+                  "W085",
+                  "W086",
+                  "W087",
+                  "W088",
+                  "W089",
+                  "W090"
+                ]
+              },
+              {
+                "state": "unresolved",
+                "count": 10,
+                "walletIds": [
+                  "W091",
+                  "W092",
+                  "W093",
+                  "W094",
+                  "W095",
+                  "W096",
+                  "W097",
+                  "W098",
+                  "W099",
+                  "W100"
+                ]
+              }
+            ],
+            "groups": [
+              {
+                "key": "first-30s",
+                "label": "First 30 seconds",
+                "entered": 2,
+                "recovered": 2,
+                "closedProfit": 2,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "next-270s",
+                "label": "Next 4.5 minutes",
+                "entered": 25,
+                "recovered": 12,
+                "closedProfit": 10,
+                "stuck": 0,
+                "unresolved": 0
+              },
+              {
+                "key": "remaining-1500s",
+                "label": "Remaining 25 minutes",
+                "entered": 73,
+                "recovered": 18,
+                "closedProfit": 10,
+                "stuck": 22,
+                "unresolved": 10
+              }
+            ],
+            "wallet": null,
+            "askedWalletId": null,
+            "market": {
+              "id": "price",
+              "synthetic": true,
+              "peakMultiple": 100,
+              "peakElapsedSeconds": 3600,
+              "attribution": "Synthetic rehearsal chart. Live market views must display CoinGecko attribution."
+            },
+            "checkpointTarget": null,
+            "actions": [
+              "OpenWallet"
+            ]
+          },
+          "digest": "fnv1a-c93ebf14",
+          "mode": "replay"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "root = Answer(\"groups\", [entryGroupCompare, headline, note])\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "entryGroupCompare = EntryGroupCompare([\"first-30s\", \"next-270s\", \"remaining-1500s\"])\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "headline = Headline(\"summary\")\n"
+        }
+      },
+      {
+        "event": "delta",
+        "data": {
+          "text": "note = Note(\"groups_meaning\")"
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "mode": "replay",
+          "intent": "groups",
+          "program": "root = Answer(\"groups\", [entryGroupCompare, headline, note])\nentryGroupCompare = EntryGroupCompare([\"first-30s\", \"next-270s\", \"remaining-1500s\"])\nheadline = Headline(\"summary\")\nnote = Note(\"groups_meaning\")"
+        }
+      }
+    ]
+  }
+]

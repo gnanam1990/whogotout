@@ -29,6 +29,58 @@ The public Pages deployment is intentionally a clearly labelled **synthetic rehe
 - React Money Flow Cinema with a shared timeline, price/multiple context chart, playback controls, wallet dot grid, accessible table, cumulative wallet evidence, checkpoint comparison, keyboard-operable controls, and share card.
 - Offline fallback for the documented synthetic rehearsal, so the static demo remains inspectable without provider credentials.
 - Browser verification including mobile overflow regression checks and automated axe-core WCAG 2 A/AA checks.
+- Ask WhoGotOut: OpenUI screens chosen per question, with every number filled in by the host (see below).
+
+## Ask WhoGotOut (OpenUI)
+
+Under the summary, a reader can type a question such as *"Show me who is still stuck"* and get a small screen built for that question. [OpenUI](https://github.com/thesysdev/openui) does the layout. WhoGotOut keeps the facts.
+
+**What OpenUI does here**
+
+1. The question goes to `POST /v1/ask`. Code in `packages/core/src/ask/facts.ts` (the query tools) works out every fact from the immutable report: the summary, wallet states, entry groups, one wallet and the price context.
+2. The model sees only **references and yes/no flags**, never counts or amounts. It answers in OpenUI Lang, choosing and ordering at most five components from a fixed library (`Headline`, `PriceContext`, `WalletDots`, `WalletRows`, `WalletReceipt`, `StateChip`, `EntryGroupCompare`, `Note`). **It never writes a sentence:** the title and the note are keys into a phrase table in code (`packages/core/src/ask/phrases.ts`). The question is passed inside `<untrusted>` tags.
+3. The server checks the program with OpenUI's `createParser` and a strict validator. It fails closed on unknown components, ids that are not in the facts, actions that were not offered, text that is not a known key, keys that are not true for the facts (for example "nobody is stuck" when wallets are stuck), Query or Mutation statements, deep nesting and size limits. A program that passes is re-printed in a canonical form, so comments or names the model wrote never reach the reader.
+4. If the program fails, or the provider is down, the server sends a layout built in code (`replayProgram`) and says so in the UI.
+5. The browser renders the program with `@openuidev/react-lang`. **The host fills in every number** from the report, using the existing chart, dot grid, table and evidence components.
+6. Answer buttons can do only two things: open a wallet in the evidence panel or go to the 7-day checkpoint. Generated UI never signs, trades, posts or writes.
+
+**Run it**
+
+```powershell
+npm run build
+npm run start:api           # replay mode (default): no key, no model, code-built layouts streamed
+```
+
+Open a report and ask one of the four suggested questions. Each one gives a different screen. The mode label says whether a model was used.
+
+Live mode (optional; it uses a paid model, so turn it on only on purpose):
+
+```powershell
+$env:WHOGOTOUT_ASK_MODE = 'live'
+$env:THESYS_API_KEY = '<your key>'
+$env:MODEL_NAME = '<model id>'
+npm run start:api
+```
+
+The static Pages demo has no server, so it plays **recorded replay streams** (`apps/web/src/ask/recorded.json`). A test fails if the recordings drift from the API output. To refresh them, run `npm run record:ask`. Any other question gets the same code-built layout in the browser.
+
+| Variable | Purpose |
+|---|---|
+| `WHOGOTOUT_ASK_MODE` | `replay` (default) or `live` |
+| `THESYS_API_KEY`, `MODEL_NAME` | Needed for live mode; with no key it falls back to replay |
+| `MODEL_BASE_URL` | OpenAI-compatible endpoint, default `https://api.thesys.dev/v1` |
+| `MODEL_TIMEOUT_MS` | Provider timeout, default `20000` |
+| `WHOGOTOUT_ASK_PER_MINUTE` | Ask rate limit per client, default `20` |
+
+The OpenUI language package sends install-time telemetry unless `OPENUI_TELEMETRY_DISABLED=1` or `DO_NOT_TRACK=1` is set. CI sets both.
+
+**Limits, said plainly**
+
+- Live mode is tested only against a fake provider in the test suite. It has not been run against a real model in this repository.
+- The question is matched to one of six intents by keywords (recovered, stuck, wallet, entry groups, price, overview). Questions it does not recognize, such as "which wallets closed at a loss?", get the overview screen.
+- The data is the synthetic rehearsal only. Monid X post data is **not** integrated, because it is a paid source. The call time stays manual and is labelled manual.
+- The model never sees numbers and never writes text. Anything that is not a known key is rejected, and the code-built layout is shown instead.
+- The rate limit is per connecting address. Behind a proxy, every reader shares one budget.
 
 ## Quick start
 
@@ -89,9 +141,9 @@ Copy `.env.example` to `.env` for local development. The example deliberately co
 npm run verify:fixture   # independent offline fixture arithmetic
 npm run lint             # ESLint
 npm run typecheck        # strict TypeScript in all workspaces
-npm test                 # 48 unit/API tests
+npm test                 # 93 unit/API tests
 npm run build            # core, API, and web production builds
-npm run test:e2e         # 7 Chromium journeys including WCAG/mobile checks
+npm run test:e2e         # 12 Chromium journeys including Ask, WCAG and mobile checks
 ```
 
 Expected fixture totals:
@@ -141,7 +193,7 @@ Errors use a stable JSON shape. Unsafe source URLs, private network targets, mal
 ## Repository layout
 
 ```text
-packages/core/       exact accounting, discovery, replay snapshots, security validators
+packages/core/       exact accounting, discovery, replay snapshots, security validators, Ask facts/validator
 apps/api/            Node API, stores, migrations, provider adapters, static server
 apps/web/            React Money Flow Cinema and share experience
 tests/e2e/           Playwright browser verification

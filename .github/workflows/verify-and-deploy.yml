@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+env:
+  # Opt out of the OpenUI install-time telemetry in CI.
+  OPENUI_TELEMETRY_DISABLED: '1'
+  DO_NOT_TRACK: '1'
+
 concurrency:
   group: whogotout-${{ github.ref }}
   cancel-in-progress: true

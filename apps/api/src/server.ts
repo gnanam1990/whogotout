@@ -8,6 +8,7 @@ import {
   validateSolanaMint,
   validateSourceTime
 } from '@whogotout/core';
+import { askRateLimiter, assertAskAllowed, handleAsk, type AskContext } from './ask.js';
 import type { ApiRuntimeConfig } from './config.js';
 import { buildDemoReports, seedSyntheticDemo } from './demo.js';
 import { HttpError, errorBody } from './errors.js';
@@ -21,6 +22,8 @@ const CORRECTION_WINDOW_MS = 60_000;
 export interface ApiServerOptions {
   store: Store;
   config: ApiRuntimeConfig;
+  /** The fetch used for the model provider in live ask mode; tests pass a fake. */
+  askFetch?: typeof fetch;
 }
 
 function sendJson(response: ServerResponse, status: number, body: unknown, config: ApiRuntimeConfig): void {
@@ -201,7 +204,8 @@ async function dispatch(
   response: ServerResponse,
   store: Store,
   config: ApiRuntimeConfig,
-  correctionBuckets: Map<string, number[]>
+  correctionBuckets: Map<string, number[]>,
+  ask: AskContext
 ): Promise<void> {
   const url = new URL(request.url ?? '/', 'http://localhost');
   const pathname = url.pathname;
@@ -225,6 +229,12 @@ async function dispatch(
 
   if (pathname === '/v1/cases' && method === 'POST') {
     await handleCreateCase(request, response, store, config);
+    return;
+  }
+
+  if (pathname === '/v1/ask' && method === 'POST') {
+    assertAskAllowed(request, ask);
+    await handleAsk(request, response, await readJson(request), ask);
     return;
   }
 
@@ -296,10 +306,16 @@ async function dispatch(
 
 export function createApiServer(options: ApiServerOptions): Server {
   const correctionBuckets = new Map<string, number[]>();
+  const ask: AskContext = {
+    store: options.store,
+    config: options.config,
+    fetch: options.askFetch ?? fetch,
+    allow: askRateLimiter(options.config.askPerMinute ?? 20).allow
+  };
   const seeded = Promise.resolve().then(() => seedSyntheticDemo(options.store));
   return createServer((request, response) => {
     void seeded
-      .then(() => dispatch(request, response, options.store, options.config, correctionBuckets))
+      .then(() => dispatch(request, response, options.store, options.config, correctionBuckets, ask))
       .catch((error: unknown) => {
         if (error instanceof HttpError) {
           sendJson(response, error.status, errorBody(error.code, error.message), options.config);

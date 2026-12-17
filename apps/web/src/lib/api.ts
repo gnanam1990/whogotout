@@ -14,6 +14,10 @@ const STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === 'true';
 const DAY_REPORT_ID = 'report-synthetic-24h-r1';
 const WEEK_REPORT_ID = 'report-synthetic-7d-r1';
 
+/** Shared with the Ask client: where the API lives, and whether this is the static Pages build. */
+export const apiBase = API_BASE;
+export const isStaticDemo = STATIC_DEMO;
+
 export interface CreateCaseResponse {
   case: {
     caseId: string;
