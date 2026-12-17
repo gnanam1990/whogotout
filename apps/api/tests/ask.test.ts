@@ -198,6 +198,14 @@ describe('POST /v1/ask in live mode', () => {
     expect(doneOf(events)).toMatchObject({ mode: 'replay', fallback: 'provider_unavailable', intent: 'wallet' });
   });
 
+  it('never sends the key to a provider that is not HTTPS', async () => {
+    const seen: { body?: string } = {};
+    await start({ ...LIVE, modelBaseUrl: 'http://provider.invalid/v1' }, fakeProvider(valid, seen));
+    const { events } = await ask({ reportId: DAY, question: 'Show me who is still stuck' });
+    expect(doneOf(events)).toMatchObject({ mode: 'replay', fallback: 'provider_unavailable' });
+    expect(seen.body).toBeUndefined();
+  });
+
   it('stays in replay mode when live is asked for without a key', async () => {
     await start({ askMode: 'live' });
     const { response } = await ask({ reportId: DAY, question: 'hi' });

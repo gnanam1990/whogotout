@@ -145,6 +145,13 @@ describe('ask facts (query tools)', () => {
     expect(clamped.actions).toContain('OpenCheckpoint');
   });
 
+  it('offers a later checkpoint only when a later report exists', () => {
+    const beyond = buildAskFacts(week, { question: 'hi', atSeconds: 604_801 });
+    expect(beyond.checkpointTarget).toBeNull();
+    expect(beyond.summary.clamped).toBe(false);
+    expect(buildAskFacts(day, { question: 'within 7 days' }).checkpointTarget).toBe('7d');
+  });
+
   it('only loads a wallet that exists in the sample', () => {
     expect(dayFacts(DEMO.wallet).wallet?.walletId).toBe('W014');
     expect(dayFacts('open wallet w014').wallet?.walletId).toBe('W014');
@@ -276,6 +283,33 @@ describe('ask validator', () => {
     );
     const missing = dayFacts('Open wallet W777');
     expect(validateProgram('root = Answer("wallet_missing", [n])\nn = Note("wallet_missing")', missing).errors).toEqual([]);
+  });
+
+  it('rejects a value in an action slot that is not one action step', () => {
+    const result = ok('root = Answer("overview", [h, n])\nh = Headline("summary", "x")\nn = Note("overview_hint")');
+    expect(result.errors).toContain('onCheckpoint must be a single @OpenCheckpoint step');
+    const url = ok('root = Answer("overview", [h, n])\nh = Headline("summary", {type: "open_url", url: "https://evil.example"})\nn = Note("overview_hint")');
+    expect(url.ok).toBe(false);
+  });
+
+  it('rejects a reference graph too big to expand before parsing it', () => {
+    const lines = ['root = Answer("overview", [a1])'];
+    for (let index = 1; index < 30; index += 1) lines.push(`a${index} = [a${index + 1}, a${index + 1}]`);
+    lines.push('a30 = [a1]');
+    const started = Date.now();
+    expect(ok(lines.join('\n')).errors).toEqual(['program has too many statements']);
+    expect(Date.now() - started).toBeLessThan(200);
+  });
+
+  it('requires the cut-off note, and offers the later report, when the question goes past this report', () => {
+    const past = dayFacts('Who is still stuck after 7 days?');
+    expect(past.summary.clamped).toBe(true);
+    const replay = replayProgram('stuck', past);
+    expect(replay).toContain('@OpenCheckpoint("7d")');
+    expect(replay).toContain('Note("clamped")');
+    expect(validateProgram(replay, past).ok).toBe(true);
+    const silent = 'root = Answer("stuck", [c, n])\nc = StateChip("open_outstanding")\nn = Note("stuck_meaning")';
+    expect(validateProgram(silent, past).errors).toContain('an answer past this report must include the clamped note');
   });
 
   it('fails closed instead of crashing on deeply nested input', () => {

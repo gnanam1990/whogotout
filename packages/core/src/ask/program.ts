@@ -117,7 +117,10 @@ const statementName = (typeName: string) => typeName.charAt(0).toLowerCase() + t
 export function replayProgram(intent: Intent, facts: AskFacts): string {
   const screen = SCREENS[intent](facts);
   const note: AskNoteKey = facts.summary.clamped ? 'clamped' : screen.note;
-  const blocks = [...screen.blocks.slice(0, MAX_BLOCKS - 1), `Note(${lang(note)})`];
+  // The clamped note points to the later report, so the Headline carrying that button must be shown.
+  const needsHeadline = facts.checkpointTarget !== null && !screen.blocks.some((block) => block.startsWith('Headline('));
+  const main = needsHeadline ? [...screen.blocks.slice(0, MAX_BLOCKS - 2), headline(facts)] : screen.blocks.slice(0, MAX_BLOCKS - 1);
+  const blocks = [...main, `Note(${lang(note)})`];
   const named = blocks.map((expr) => ({ name: statementName(/^(\w+)\(/.exec(expr)?.[1] ?? 'block'), expr }));
   return [
     `root = Answer(${lang(screen.title)}, [${named.map((block) => block.name).join(', ')}])`,
@@ -166,7 +169,7 @@ export function systemPrompt(): string {
       'Use only the actions listed in the request, each aimed at a reference the same block shows.',
       `Answer title keys (the host shows the heading): ${phraseList(ASK_TITLES)}.`,
       `Note keys (the host shows the sentence): ${phraseList(Object.fromEntries(Object.entries(ASK_NOTES).map(([key, note]) => [key, note.text])))}.`,
-      'Pick keys that are true for the request: stuck only when open_outstanding is present, nobody_stuck only when it is not, wallet and wallet_receipt only when walletId is set, wallet_missing only when askedWalletMissing is true, clamped only when clamped is true.',
+      'Pick keys that are true for the request: stuck only when open_outstanding is present, nobody_stuck only when it is not, wallet and wallet_receipt only when walletId is set, wallet_missing only when askedWalletMissing is true. When clamped is true, the note must be clamped and a Headline must offer @OpenCheckpoint.',
       'Never use @ToAssistant or @OpenUrl, and never use components that are not listed above.'
     ]
   });
@@ -216,6 +219,12 @@ const MAX_NODES = 40;
 const MAX_DEPTH = 6;
 /** Bracket nesting allowed before parsing; real answers stay far below it. */
 const MAX_BRACKET_DEPTH = 8;
+/**
+ * Statements allowed before parsing. The parser expands references before it checks them, so a
+ * cycle of many statements costs exponential time; an answer needs one root and five blocks.
+ */
+const MAX_STATEMENTS = 2 * (MAX_BLOCKS + 1);
+const STATEMENT_START = /^\s*\$?[A-Za-z_][\w$]*\s*=(?!=)/gm;
 
 /** On success, `program` is the canonical re-print: the only text that may reach the reader. */
 export type ValidationResult =
@@ -320,6 +329,11 @@ class ProgramChecker {
   private actionProps(node: ElementNode, targets: readonly string[]): void {
     const allowed = ACTION_PROPS[node.typeName];
     for (const [key, value] of Object.entries(node.props ?? {})) {
+      // The parser does not type-check action slots, so a string or object there is rejected here.
+      if (allowed && key === allowed.prop && value != null && !isAction(value)) {
+        this.fail(`${key} must be a single @${allowed.action} step`);
+        continue;
+      }
       if (!isAction(value)) continue;
       if (!allowed || key !== allowed.prop || value.name !== allowed.action) {
         this.fail(`action ${value.name} is not allowed here`);
@@ -340,6 +354,9 @@ class ProgramChecker {
     this.titleKey(props.title);
     const blocks = Array.isArray(props.blocks) ? props.blocks.filter(isElement) : [];
     if (blocks.length === 0 || blocks.length > MAX_BLOCKS) this.fail('an answer holds one to five blocks');
+    if (this.f.summary.clamped && !blocks.some((block) => block.typeName === 'Note' && block.props?.key === 'clamped')) {
+      this.fail('an answer past this report must include the clamped note');
+    }
   }
 
   private component(node: ElementNode, depth: number): void {
@@ -447,6 +464,7 @@ export function validateProgram(program: string, facts: AskFacts): ValidationRes
   if (program.length > MAX_PROGRAM_CHARS) return { ok: false, errors: ['program exceeds the size bound'] };
   if (program.trim() === '') return { ok: false, errors: ['empty program'] };
   if (bracketDepth(program) > MAX_BRACKET_DEPTH) return { ok: false, errors: ['nesting is too deep'] };
+  if ((program.match(STATEMENT_START)?.length ?? 0) > MAX_STATEMENTS) return { ok: false, errors: ['program has too many statements'] };
   let parsed: ReturnType<typeof parser.parse>;
   try {
     parsed = parser.parse(program);

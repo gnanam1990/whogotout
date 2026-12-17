@@ -1459,6 +1459,12 @@ tbody tr.selected-row {
   outline: 2px solid currentColor;
   outline-offset: 1px;
 }
+/* The state highlight must not hide which wallet button has keyboard focus. */
+.ask-dots .wallet-dot:focus-visible,
+.ask-dots[data-focus] .wallet-dot:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
 .ask-source pre {
   overflow: auto;
   max-height: 260px;

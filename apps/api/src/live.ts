@@ -35,6 +35,8 @@ function deltaOf(line: string): string | null {
 
 export async function* streamCompletion(options: LiveOptions, system: string, user: string): AsyncGenerator<string> {
   const timeout = AbortSignal.timeout(options.timeoutMs);
+  // The bearer key is never sent in clear text.
+  if (!/^https:\/\//i.test(options.baseUrl)) throw new ProviderError('provider URL must use https');
   const response = await options.fetch(`${options.baseUrl.replace(/\/$/, '')}/chat/completions`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${options.apiKey}` },

@@ -141,7 +141,7 @@ Copy `.env.example` to `.env` for local development. The example deliberately co
 npm run verify:fixture   # independent offline fixture arithmetic
 npm run lint             # ESLint
 npm run typecheck        # strict TypeScript in all workspaces
-npm test                 # 93 unit/API tests
+npm test                 # 98 unit/API tests
 npm run build            # core, API, and web production builds
 npm run test:e2e         # 12 Chromium journeys including Ask, WCAG and mobile checks
 ```

@@ -223,7 +223,8 @@ export function walletIdIn(question: string): string | null {
 /** Runs the Query tools a question needs and returns the facts the answer may show. */
 export function buildAskFacts(report: ReplayReport, input: { question: string; atSeconds?: number | undefined }): AskFacts {
   const requested = input.atSeconds ?? requestedSeconds(input.question) ?? report.cutoffSeconds;
-  const clamped = requested > report.cutoffSeconds;
+  // A question past this report is flagged only when a later report exists to send the reader to.
+  const clamped = requested > report.cutoffSeconds && report.cutoffSeconds < CHECKPOINT_SECONDS['7d'];
   const atSeconds = clampSeconds(report, requested);
   const walletId = walletIdIn(input.question);
   const wallet = walletId ? walletDetail(report, walletId, atSeconds) : null;
