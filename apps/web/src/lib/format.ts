@@ -55,6 +55,11 @@ export function relatedReportId(reportId: string, target: '24h' | '7d'): string 
   return reportId.replace('24h', '7d');
 }
 
+/** Prefixes an element id or test id when a component is shown a second time, for example inside an Ask answer. */
+export function scoped(base: string, scope?: string): string {
+  return scope ? `${scope}-${base}` : base;
+}
+
 export function compactWalletId(walletId: string): string {
   return walletId.length > 10 ? `${walletId.slice(0, 4)}…${walletId.slice(-4)}` : walletId;
 }

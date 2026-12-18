@@ -1,5 +1,5 @@
 import { explainWalletAccounting, type ReplayReport, type ReplaySnapshot } from '@whogotout/core';
-import { formatElapsed, formatSol } from '../lib/format';
+import { formatElapsed, formatSol, scoped } from '../lib/format';
 import { StateBadge } from './StateBadge';
 
 interface WalletEvidenceProps {
@@ -7,9 +7,12 @@ interface WalletEvidenceProps {
   snapshot: ReplaySnapshot;
   walletId: string;
   currentTime: number;
+  /** Prefix for ids and test ids when the panel is shown a second time. */
+  scope?: string;
 }
 
-export function WalletEvidence({ report, snapshot, walletId, currentTime }: WalletEvidenceProps) {
+export function WalletEvidence({ report, snapshot, walletId, currentTime, scope }: WalletEvidenceProps) {
+  const titleId = scoped('evidence-title', scope);
   const row = report.wallets.find((wallet) => wallet.walletId === walletId) ?? report.wallets[0];
   const snap = snapshot.wallets.find((wallet) => wallet.walletId === row?.walletId);
   const copyMint = async () => {
@@ -23,11 +26,11 @@ export function WalletEvidence({ report, snapshot, walletId, currentTime }: Wall
   if (!row) return null;
 
   return (
-    <aside className="evidence-panel" data-testid="wallet-evidence" aria-labelledby="evidence-title">
+    <aside className="evidence-panel" data-testid={scoped('wallet-evidence', scope)} aria-labelledby={titleId}>
       <div className="evidence-header">
         <div>
           <p className="eyebrow">Wallet evidence</p>
-          <h2 id="evidence-title">{row.walletId}</h2>
+          <h2 id={titleId}>{row.walletId}</h2>
         </div>
         {snap ? <StateBadge state={snap.state} /> : <StateBadge state="pending" />}
       </div>
@@ -48,7 +51,7 @@ export function WalletEvidence({ report, snapshot, walletId, currentTime }: Wall
           </div>
           <h3>Included events</h3>
           <div className="table-scroll compact" tabIndex={0} aria-label={`Events for ${row.walletId}`}>
-            <table data-testid="wallet-events-table">
+            <table data-testid={scoped('wallet-events-table', scope)}>
               <thead>
                 <tr><th>Time</th><th>Side</th><th>Units</th><th>Net SOL</th><th>Evidence</th></tr>
               </thead>

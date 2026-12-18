@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { computeReplaySnapshot, type ReplayReport } from '@whogotout/core';
 import { fetchReport } from '../lib/api';
 import { formatElapsed, relatedReportId, walletsFromReport } from '../lib/format';
 import type { Navigate } from '../lib/router';
+import { AskBar } from './AskBar';
 import { PriceChart } from './PriceChart';
 import { ReplayControls } from './ReplayControls';
 import { SharePage } from './SharePage';
@@ -61,6 +62,21 @@ export function ReportScreen({ reportId, share, navigate }: ReportScreenProps) {
   useEffect(() => {
     if (report && currentTime >= report.cutoffSeconds) setPlaying(false);
   }, [currentTime, report]);
+
+  // Ask answers only navigate: select a wallet, move the replay to the answer's checkpoint, show the evidence.
+  const openWalletFromAsk = useCallback((walletId: string, atSeconds: number) => {
+    setPlaying(false);
+    setCurrentTime(atSeconds);
+    setSelectedWalletId(walletId);
+    window.requestAnimationFrame(() => {
+      document.querySelector('[data-testid="wallet-evidence"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, []);
+
+  const openCheckpointFromAsk = useCallback(
+    (checkpoint: '24h' | '7d') => navigate(`/reports/${relatedReportId(reportId, checkpoint)}`),
+    [navigate, reportId]
+  );
 
   if (error) {
     return (
@@ -137,6 +153,7 @@ export function ReportScreen({ reportId, share, navigate }: ReportScreenProps) {
             <div><strong>{snapshot.recoveredCount}</strong><span>recovered now</span></div>
             <div><strong>{snapshot.unresolvedCount}</strong><span>unknown now</span></div>
           </section>
+          <AskBar report={report} onOpenWallet={openWalletFromAsk} onOpenCheckpoint={openCheckpointFromAsk} />
           <WalletGrid report={report} snapshot={snapshot} currentTime={currentTime} selectedWalletId={selectedWalletId} onSelect={setSelectedWalletId} />
           <WalletTable report={report} snapshot={snapshot} currentTime={currentTime} selectedWalletId={selectedWalletId} onSelect={setSelectedWalletId} />
         </div>

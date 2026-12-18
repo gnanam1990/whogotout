@@ -1,5 +1,5 @@
 import type { ReplayReport } from '@whogotout/core';
-import { formatElapsed } from '../lib/format';
+import { formatElapsed, scoped } from '../lib/format';
 
 function multipleAt(points: ReplayReport['market']['points'], elapsed: number): number {
   if (points.length === 0) return 1;
@@ -15,7 +15,8 @@ function formatMultiple(value: number): string {
   return `${Number.isInteger(value) ? value : value.toFixed(1)}×`;
 }
 
-export function PriceChart({ report, currentTime }: { report: ReplayReport; currentTime: number }) {
+export function PriceChart({ report, currentTime, scope }: { report: ReplayReport; currentTime: number; scope?: string }) {
+  const titleId = scoped('price-title', scope);
   const width = 900;
   const height = 270;
   const pad = { left: 58, right: 26, top: 22, bottom: 44 };
@@ -43,11 +44,11 @@ export function PriceChart({ report, currentTime }: { report: ReplayReport; curr
   const playheadX = x(Math.min(currentTime, maxTime));
 
   return (
-    <figure className="price-card" aria-labelledby="price-title">
+    <figure className="price-card" aria-labelledby={titleId}>
       <div className="chart-header">
         <div>
           <p className="eyebrow">Synthetic price path</p>
-          <h2 id="price-title">Call high, then the fade</h2>
+          <h2 id={titleId}>Call high, then the fade</h2>
         </div>
         <div className="price-readout">
           <span>{formatMultiple(nowMultiple)}</span>
@@ -79,7 +80,7 @@ export function PriceChart({ report, currentTime }: { report: ReplayReport; curr
             <text x={x(peak.elapsedSeconds) + 9} y={y(peak.multiple) - 9}>high {formatMultiple(peak.multiple)}</text>
           </g>
         ) : null}
-        <circle data-testid="price-playhead" className="playhead-dot" cx={playheadX} cy={y(nowMultiple)} r="6" />
+        <circle data-testid={scoped('price-playhead', scope)} className="playhead-dot" cx={playheadX} cy={y(nowMultiple)} r="6" />
         <text className="axis-label" x={pad.left} y={height - 12}>0:00:00</text>
         <text className="axis-label end" x={width - pad.right} y={height - 12}>{formatElapsed(maxTime)}</text>
       </svg>

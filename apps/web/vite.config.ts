@@ -15,6 +15,8 @@ export default defineConfig({
     }
   },
   build: {
-    sourcemap: true
+    sourcemap: true,
+    // The API serves pages with `font-src 'self'`, so a font inlined as a data: URI is blocked.
+    assetsInlineLimit: (filePath) => (filePath.endsWith('.woff2') ? false : undefined)
   }
 });

@@ -1318,3 +1318,174 @@ tbody tr.selected-row {
     width: calc(100% - 18px);
   }
 }
+
+/* Ask WhoGotOut: OpenUI answers built from the report's own components */
+.ask-panel {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-small);
+}
+.ask-panel h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  line-height: 1.05;
+}
+.ask-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ask-form input {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.ask-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ask-suggestions .secondary-action.small {
+  white-space: normal;
+  text-align: left;
+}
+.ask-error {
+  color: var(--danger);
+  font-weight: 700;
+}
+.ask-result {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ask-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0;
+}
+.ask-asked {
+  color: var(--muted);
+}
+.ask-mode {
+  padding: 3px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.ask-answer {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ask-answer-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+}
+.ask-blocks {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ask-block {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.ask-headline {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--surface-strong);
+}
+.ask-big {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+}
+.ask-big strong {
+  color: var(--accent-text);
+  font-size: 1.4em;
+}
+.ask-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+.ask-chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.ask-caption {
+  margin: 0;
+  color: var(--muted);
+  text-align: left;
+}
+.ask-note {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 4px solid var(--second);
+  border-radius: var(--radius-sm);
+  background: var(--surface-strong);
+}
+.ask-note.tone-warn {
+  border-left-color: var(--warning);
+}
+.ask-note.tone-ok {
+  border-left-color: var(--success);
+}
+/* Dim with grayscale, not opacity: luminance and text contrast stay intact. */
+.ask-dots:not([data-focus='all']) .wallet-dot:not([data-state='pending']) {
+  filter: grayscale(1);
+}
+.ask-dots[data-focus='closed_profit'] .wallet-dot[data-state='closed_profit'],
+.ask-dots[data-focus='closed_even'] .wallet-dot[data-state='closed_even'],
+.ask-dots[data-focus='closed_loss'] .wallet-dot[data-state='closed_loss'],
+.ask-dots[data-focus='open_recovered'] .wallet-dot[data-state='open_recovered'],
+.ask-dots[data-focus='open_outstanding'] .wallet-dot[data-state='open_outstanding'],
+.ask-dots[data-focus='unresolved'] .wallet-dot[data-state='unresolved'] {
+  filter: none;
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+/* The state highlight must not hide which wallet button has keyboard focus. */
+.ask-dots .wallet-dot:focus-visible,
+.ask-dots[data-focus] .wallet-dot:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.ask-source pre {
+  overflow: auto;
+  max-height: 260px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-strong);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}
+.ask-footnote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
