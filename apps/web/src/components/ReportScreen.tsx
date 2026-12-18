@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { computeReplaySnapshot, type ReplayReport } from '@whogotout/core';
 import { fetchReport } from '../lib/api';
-import { formatElapsed, relatedReportId, walletsFromReport } from '../lib/format';
+import { compactMint, formatElapsed, formatUtc, relatedReportId, walletsFromReport } from '../lib/format';
 import type { Navigate } from '../lib/router';
 import { AskBar } from './AskBar';
+import { ExitTally } from './ExitTally';
+import { IconAlert, IconReplay, IconShare } from './Icons';
 import { PriceChart } from './PriceChart';
 import { ReplayControls } from './ReplayControls';
 import { SharePage } from './SharePage';
@@ -17,9 +19,27 @@ interface ReportScreenProps {
   navigate: Navigate;
 }
 
+/** Shaped like the report it replaces (hero, stat strip, chart beside dots), so nothing jumps. */
+function ReportSkeleton() {
+  return (
+    <main className="report-shell" aria-busy="true" aria-live="polite" data-testid="report-loading">
+      <p className="visually-hidden">Reconstructing the money flow…</p>
+      <div className="skeleton skeleton-hero" />
+      <div className="stat-strip">
+        {[0, 1, 2, 3].map((key) => <div key={key} className="skeleton skeleton-stat" />)}
+      </div>
+      <div className="split-grid">
+        <div className="skeleton skeleton-chart" />
+        <div className="skeleton skeleton-side" />
+      </div>
+    </main>
+  );
+}
+
 export function ReportScreen({ reportId, share, navigate }: ReportScreenProps) {
   const [report, setReport] = useState<ReplayReport | null>(null);
   const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1800);
@@ -43,7 +63,7 @@ export function ReportScreen({ reportId, share, navigate }: ReportScreenProps) {
     return () => {
       cancelled = true;
     };
-  }, [reportId]);
+  }, [reportId, attempt]);
 
   const inputWallets = useMemo(() => (report ? walletsFromReport(report) : []), [report]);
   const snapshot = useMemo(
@@ -69,7 +89,8 @@ export function ReportScreen({ reportId, share, navigate }: ReportScreenProps) {
     setCurrentTime(atSeconds);
     setSelectedWalletId(walletId);
     window.requestAnimationFrame(() => {
-      document.querySelector('[data-testid="wallet-evidence"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelector('[data-testid="wallet-evidence"]')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     });
   }, []);
 
@@ -80,22 +101,23 @@ export function ReportScreen({ reportId, share, navigate }: ReportScreenProps) {
 
   if (error) {
     return (
-      <main className="status-page">
-        <h1>Replay unavailable</h1>
-        <p>{error}</p>
-        <button type="button" className="primary-action" onClick={() => navigate('/')}>Start again</button>
+      <main className="report-shell">
+        <section className="status-card" role="alert">
+          <span className="status-icon tone-negative"><IconAlert size={20} /></span>
+          <div>
+            <h1>Replay unavailable</h1>
+            <p>{error}</p>
+            <div className="button-row">
+              <button type="button" className="primary-action" onClick={() => setAttempt((value) => value + 1)}>Retry</button>
+              <button type="button" className="secondary-action" onClick={() => navigate('/')}>Start again</button>
+            </div>
+          </div>
+        </section>
       </main>
     );
   }
 
-  if (!report || !snapshot) {
-    return (
-      <main className="status-page" aria-live="polite">
-        <p className="eyebrow">Loading immutable report</p>
-        <h1>Reconstructing the money flow…</h1>
-      </main>
-    );
-  }
+  if (!report || !snapshot) return <ReportSkeleton />;
 
   if (share) return <SharePage report={report} navigate={navigate} />;
 
@@ -103,39 +125,76 @@ export function ReportScreen({ reportId, share, navigate }: ReportScreenProps) {
   const dayReportId = relatedReportId(report.reportId, '24h');
   const weekReportId = relatedReportId(report.reportId, '7d');
   const pendingNow = report.sample.size - snapshot.enteredCount;
+  const isDay = report.cutoffSeconds === 86_400;
+  const isWeek = report.cutoffSeconds === 604_800;
+  const stillBelow = report.counts.open_outstanding + report.counts.closed_loss;
 
   return (
-    <main className="cinema-shell">
+    <main className="report-shell">
+      <section className="verdict-hero" aria-labelledby="verdict-title">
+        <div className="hero-topline">
+          <p className="overline">Immutable replay · revision {report.revision} · {report.cutoffLabel} checkpoint</p>
+          <div className="hero-pills">
+            {report.synthetic ? <span className="pill pill-hero"><IconReplay size={14} />Synthetic</span> : null}
+            <span className="pill pill-hero">{report.verificationType === 'manual' ? 'Manual timestamp' : 'Verified timestamp'}</span>
+          </div>
+        </div>
+        <div className="hero-body">
+          <div className="hero-verdict">
+            <p className="hero-question">Who got out after the call?</p>
+            <h1 id="verdict-title" data-testid="report-verdict">
+              <span className="hero-figure">{report.recoveredCount}</span> of {report.sample.size} observed wallets recovered their outlay by {report.cutoffLabel}.
+            </h1>
+            <p className="hero-context">
+              {report.unresolvedCount} outcomes remain unresolved and stay in the total. Mint <code title={report.mint}>{compactMint(report.mint)}</code> · call at {formatUtc(report.sourceTime)}
+            </p>
+          </div>
+          <nav className="checkpoint-switch" aria-label="Compare report checkpoints">
+            <span className="switch-label">Checkpoint</span>
+            <div className="segmented">
+              <button type="button" aria-pressed={isDay} className={isDay ? 'active' : ''} onClick={() => navigate(`/reports/${dayReportId}`)}>24h</button>
+              <button type="button" aria-pressed={isWeek} className={isWeek ? 'active' : ''} onClick={() => navigate(`/reports/${weekReportId}`)}>7d</button>
+            </div>
+            <button type="button" className="hero-action" onClick={() => navigate(`/reports/${report.reportId}/share`)}>
+              <IconShare size={16} />Share card
+            </button>
+          </nav>
+        </div>
+        <ExitTally counts={report.counts} total={report.sample.size} tone="hero" label={`Outcomes at ${report.cutoffLabel}`} />
+      </section>
+
       {report.synthetic ? (
-        <div className="synthetic-banner" data-testid="synthetic-banner" role="note">
-          Synthetic rehearsal — every value is fixture-generated and no live wallet, market, or identity claim is being made.
+        <div className="notice tone-warning" data-testid="synthetic-banner" role="note">
+          <IconAlert size={18} />
+          <p><strong>Synthetic rehearsal</strong> — every value is fixture-generated and no live wallet, market, or identity claim is being made.</p>
         </div>
       ) : null}
 
-      <section className="cinema-hero">
-        <div className="report-title-block">
-          <p className="eyebrow">Immutable replay · revision {report.revision}</p>
-          <h1>Who got out after the call?</h1>
-          <p>
-            {report.recoveredCount} of {report.sample.size} observed wallets recovered their outlay by {report.cutoffLabel}. {report.unresolvedCount} outcomes remain unresolved.
-          </p>
+      <section className="stat-strip" aria-label="Final report counts" data-testid="stat-strip">
+        <div className="stat-card stat-key">
+          <span className="stat-label">Recovered outlay</span>
+          <span className="stat-value" data-testid="final-recovered-count">{report.recoveredCount}</span>
+          <span className="stat-meta">of {report.sample.size} wallets</span>
         </div>
-        <div className="headline-stats" aria-label="Final report counts">
-          <div className="stat-card accent-stat"><span data-testid="final-recovered-count">{report.recoveredCount}</span><small>recovered</small></div>
-          <div className="stat-card"><span>{report.closedProfitCount}</span><small>closed above cost</small></div>
-          <div className="stat-card"><span data-testid="final-unknown-count">{report.unresolvedCount}</span><small>unknown</small></div>
+        <div className="stat-card">
+          <span className="stat-label">Closed above cost</span>
+          <span className="stat-value">{report.closedProfitCount}</span>
+          <span className="stat-meta">fully exited in profit</span>
+        </div>
+        <div className="stat-card">
+          <span className="stat-label">Below cost</span>
+          <span className="stat-value">{stillBelow}</span>
+          <span className="stat-meta">{report.counts.open_outstanding} holding · {report.counts.closed_loss} closed</span>
+        </div>
+        <div className="stat-card">
+          <span className="stat-label">Unknown</span>
+          <span className="stat-value" data-testid="final-unknown-count">{report.unresolvedCount}</span>
+          <span className="stat-meta">counted, not guessed</span>
         </div>
       </section>
 
-      <nav className="checkpoint-switch" aria-label="Compare report checkpoints">
-        <span>Checkpoint</span>
-        <button type="button" className={report.cutoffSeconds === 86_400 ? 'active' : ''} onClick={() => navigate(`/reports/${dayReportId}`)}>24h</button>
-        <button type="button" className={report.cutoffSeconds === 604_800 ? 'active' : ''} onClick={() => navigate(`/reports/${weekReportId}`)}>7d</button>
-        <button type="button" className="share-link-button" onClick={() => navigate(`/reports/${report.reportId}/share`)}>Share card</button>
-      </nav>
-
-      <div className="cinema-grid">
-        <div className="cinema-main-column">
+      <div className="split-grid cinema-grid">
+        <section className="panel replay-panel" aria-label="Replay">
           <PriceChart report={report} currentTime={currentTime} />
           <ReplayControls
             currentTime={currentTime}
@@ -146,17 +205,21 @@ export function ReportScreen({ reportId, share, navigate }: ReportScreenProps) {
             onTogglePlay={() => setPlaying((value) => !value)}
             onSpeedChange={setSpeed}
           />
-          <section className="current-summary" aria-label="Current replay summary">
-            <div><strong>{formatElapsed(currentTime)}</strong><span>after call</span></div>
-            <div><strong>{snapshot.enteredCount}</strong><span>entered</span></div>
-            <div><strong>{pendingNow}</strong><span>not entered</span></div>
-            <div><strong>{snapshot.recoveredCount}</strong><span>recovered now</span></div>
-            <div><strong>{snapshot.unresolvedCount}</strong><span>unknown now</span></div>
-          </section>
-          <AskBar report={report} onOpenWallet={openWalletFromAsk} onOpenCheckpoint={openCheckpointFromAsk} />
-          <WalletGrid report={report} snapshot={snapshot} currentTime={currentTime} selectedWalletId={selectedWalletId} onSelect={setSelectedWalletId} />
-          <WalletTable report={report} snapshot={snapshot} currentTime={currentTime} selectedWalletId={selectedWalletId} onSelect={setSelectedWalletId} />
-        </div>
+          <dl className="now-strip" aria-label="Current replay summary">
+            <div><dt>after call</dt><dd>{formatElapsed(currentTime)}</dd></div>
+            <div><dt>entered</dt><dd>{snapshot.enteredCount}</dd></div>
+            <div><dt>not entered</dt><dd>{pendingNow}</dd></div>
+            <div><dt>recovered now</dt><dd>{snapshot.recoveredCount}</dd></div>
+            <div><dt>unknown now</dt><dd>{snapshot.unresolvedCount}</dd></div>
+          </dl>
+        </section>
+        <WalletGrid report={report} snapshot={snapshot} currentTime={currentTime} selectedWalletId={selectedWalletId} onSelect={setSelectedWalletId} />
+      </div>
+
+      <AskBar report={report} onOpenWallet={openWalletFromAsk} onOpenCheckpoint={openCheckpointFromAsk} />
+
+      <div className="split-grid ledger-grid">
+        <WalletTable report={report} snapshot={snapshot} currentTime={currentTime} selectedWalletId={selectedWalletId} onSelect={setSelectedWalletId} />
         <WalletEvidence report={report} snapshot={snapshot} walletId={selectedWalletId} currentTime={currentTime} />
       </div>
     </main>

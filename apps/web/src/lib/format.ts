@@ -63,3 +63,14 @@ export function scoped(base: string, scope?: string): string {
 export function compactWalletId(walletId: string): string {
   return walletId.length > 10 ? `${walletId.slice(0, 4)}…${walletId.slice(-4)}` : walletId;
 }
+
+/** Middle-truncates a mint or address so it never widens a phone screen; the full value goes in a title. */
+export function compactMint(mint: string): string {
+  return mint.length > 14 ? `${mint.slice(0, 6)}…${mint.slice(-6)}` : mint;
+}
+
+/** An ISO timestamp as "YYYY-MM-DD HH:MM UTC", without locale or time-zone guessing. */
+export function formatUtc(iso: string): string {
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(iso);
+  return match ? `${match[1]} ${match[2]} UTC` : iso;
+}

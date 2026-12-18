@@ -1,7 +1,7 @@
 import './privateRenderer';
 import { createLibrary, defineComponent, useTriggerAction } from '@openuidev/react-lang';
 import { createContext, useContext } from 'react';
-import type { ReplayReport, ReplaySnapshot } from '@whogotout/core';
+import type { ReplayReport, ReplaySnapshot, StateCounts } from '@whogotout/core';
 import {
   ASK_ACTIONS,
   ASK_NOTES,
@@ -18,6 +18,8 @@ import {
   walletRowsProps,
   type AskFacts
 } from '@whogotout/core/ask';
+import { ExitTally } from '../components/ExitTally';
+import { IconAlert, IconCheck, IconInfo } from '../components/Icons';
 import { PriceChart } from '../components/PriceChart';
 import { StateBadge } from '../components/StateBadge';
 import { WalletEvidence } from '../components/WalletEvidence';
@@ -84,7 +86,14 @@ const Note = defineComponent({
     // The model only picks the key; the sentence and its tone are fixed in code.
     const note = phraseOf(ASK_NOTES, props.key);
     if (!note) return null;
-    return <p className={`ask-note tone-${note.tone}`}>{note.text}</p>;
+    const tone = note.tone === 'warn' ? 'warning' : note.tone === 'ok' ? 'positive' : 'info';
+    const Icon = note.tone === 'warn' ? IconAlert : note.tone === 'ok' ? IconCheck : IconInfo;
+    return (
+      <div className={`notice ask-note tone-${tone}`}>
+        <Icon size={18} />
+        <p>{note.text}</p>
+      </div>
+    );
   }
 });
 
@@ -97,11 +106,13 @@ const Headline = defineComponent({
     const trigger = useTriggerAction();
     if (!host) return null;
     const summary = host.facts.summary;
+    const counts = Object.fromEntries(host.facts.states.map((entry) => [entry.state, entry.count])) as Partial<StateCounts>;
     return (
       <div className="ask-block ask-headline" data-testid="ask-headline">
         <p className="ask-big">
           <strong>{summary.recoveredCount}</strong> of {summary.sampleSize} observed wallets recovered their full cost by {summary.atLabel}.
         </p>
+        <ExitTally counts={counts} total={summary.sampleSize} legend={false} label={`Outcomes at ${summary.atLabel}`} />
         <ul className="ask-facts">
           <li><strong>{summary.unresolvedCount}</strong> unresolved, still counted in the total</li>
           <li><strong>{summary.closedProfitCount}</strong> closed above cost</li>
@@ -109,9 +120,11 @@ const Headline = defineComponent({
           {summary.pendingCount > 0 ? <li><strong>{summary.pendingCount}</strong> had not bought yet</li> : null}
         </ul>
         {props.onCheckpoint && host.facts.checkpointTarget ? (
-          <button type="button" className="secondary-action small" onClick={() => trigger('OpenCheckpoint', undefined, asPlan(props.onCheckpoint))}>
-            Open the 7-day report
-          </button>
+          <div className="ask-actions">
+            <button type="button" className="secondary-action small" onClick={() => trigger('OpenCheckpoint', undefined, asPlan(props.onCheckpoint))}>
+              Open the 7-day report
+            </button>
+          </div>
         ) : null}
       </div>
     );
@@ -189,9 +202,11 @@ const WalletRows = defineComponent({
           scope={SCOPE}
         />
         {props.onOpen && target ? (
-          <button type="button" className="secondary-action small" onClick={() => trigger('OpenWallet', undefined, asPlan(props.onOpen))}>
-            Open {target} in the evidence panel
-          </button>
+          <div className="ask-actions">
+            <button type="button" className="secondary-action small" onClick={() => trigger('OpenWallet', undefined, asPlan(props.onOpen))}>
+              Open {target} in the evidence panel
+            </button>
+          </div>
         ) : null}
       </div>
     );
@@ -210,9 +225,11 @@ const WalletReceipt = defineComponent({
       <div className="ask-block">
         <WalletEvidence report={host.report} snapshot={host.snapshot} walletId={props.walletId} currentTime={host.facts.atSeconds} scope={SCOPE} />
         {props.onOpen ? (
-          <button type="button" className="secondary-action small" onClick={() => trigger('OpenWallet', undefined, asPlan(props.onOpen))}>
-            Show {props.walletId} on the replay
-          </button>
+          <div className="ask-actions">
+            <button type="button" className="secondary-action small" onClick={() => trigger('OpenWallet', undefined, asPlan(props.onOpen))}>
+              Show {props.walletId} on the replay
+            </button>
+          </div>
         ) : null}
       </div>
     );
@@ -258,22 +275,22 @@ const EntryGroupCompare = defineComponent({
             <thead>
               <tr>
                 <th scope="col">First buy</th>
-                <th scope="col">Wallets</th>
-                <th scope="col">Recovered cost</th>
-                <th scope="col">Closed above cost</th>
-                <th scope="col">Still below cost</th>
-                <th scope="col">Unresolved</th>
+                <th scope="col" className="num">Wallets</th>
+                <th scope="col" className="num">Recovered cost</th>
+                <th scope="col" className="num">Closed above cost</th>
+                <th scope="col" className="num">Still below cost</th>
+                <th scope="col" className="num">Unresolved</th>
               </tr>
             </thead>
             <tbody>
               {groups.map((group) => (
                 <tr key={group.key}>
                   <th scope="row">{group.label}</th>
-                  <td>{group.entered}</td>
-                  <td>{group.recovered} of {group.entered}</td>
-                  <td>{group.closedProfit}</td>
-                  <td>{group.stuck}</td>
-                  <td>{group.unresolved}</td>
+                  <td className="num">{group.entered}</td>
+                  <td className="num">{group.recovered} of {group.entered}</td>
+                  <td className="num">{group.closedProfit}</td>
+                  <td className="num">{group.stuck}</td>
+                  <td className="num">{group.unresolved}</td>
                 </tr>
               ))}
             </tbody>

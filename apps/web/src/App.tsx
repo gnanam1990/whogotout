@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { LogoMark } from './components/Icons';
 import { ReportScreen } from './components/ReportScreen';
 import { StartScreen } from './components/StartScreen';
 import { useBrowserLocation } from './lib/router';
@@ -6,8 +7,10 @@ import { useBrowserLocation } from './lib/router';
 function AttributionFooter() {
   return (
     <footer className="attribution-footer">
-      <span>WhoGotOut is evidence analytics, not financial advice.</span>
-      <span>CoinGecko attribution is displayed wherever live market data is used; this public rehearsal uses synthetic fixture data.</span>
+      <div className="footer-inner">
+        <span>WhoGotOut is evidence analytics, not financial advice.</span>
+        <span>CoinGecko attribution is displayed wherever live market data is used; this public rehearsal uses synthetic fixture data.</span>
+      </div>
     </footer>
   );
 }
@@ -28,14 +31,19 @@ export function App() {
 
   return (
     <>
+      <a className="skip-link" href="#content">Skip to content</a>
       <header className="site-header">
-        <button type="button" className="brand-button" onClick={() => navigate('/')} aria-label="WhoGotOut home">
-          <span className="logo-mark" aria-hidden="true">W</span>
-          <span>WhoGotOut?</span>
-        </button>
-        <span className="header-tag">Exact outcomes. No hero worship.</span>
+        <div className="header-inner">
+          <button type="button" className="brand-button" onClick={() => navigate('/')} aria-label="WhoGotOut home">
+            <LogoMark />
+            <span className="brand-name">WhoGotOut?</span>
+          </button>
+          <span className="header-tag">Exact outcomes. No hero worship.</span>
+        </div>
       </header>
-      {content}
+      <div id="content" className="page">
+        {content}
+      </div>
       <AttributionFooter />
     </>
   );

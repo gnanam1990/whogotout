@@ -19,6 +19,8 @@ The public Pages deployment is intentionally a clearly labelled **synthetic rehe
 |---|---|
 | ![Share card](docs/screenshots/share-card.png) | ![Mobile replay](docs/screenshots/mobile-replay.png) |
 
+The design concept (the Exit Tally), tokens, layout rules and before/after screenshots for every screen and Ask answer are in [docs/ui](docs/ui/README.md).
+
 ## What is implemented
 
 - Exact integer lamport/token-unit accounting in `packages/core`; serialized decimal strings cross API boundaries.

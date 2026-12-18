@@ -1,5 +1,6 @@
 import type { ReplayReport } from '@whogotout/core';
 import { formatElapsed, scoped } from '../lib/format';
+import { useMediaQuery } from '../lib/useMediaQuery';
 
 function multipleAt(points: ReplayReport['market']['points'], elapsed: number): number {
   if (points.length === 0) return 1;
@@ -17,9 +18,11 @@ function formatMultiple(value: number): string {
 
 export function PriceChart({ report, currentTime, scope }: { report: ReplayReport; currentTime: number; scope?: string }) {
   const titleId = scoped('price-title', scope);
-  const width = 900;
-  const height = 270;
-  const pad = { left: 58, right: 26, top: 22, bottom: 44 };
+  // A phone gets a taller, narrower drawing so the axis labels stay readable.
+  const narrow = useMediaQuery('(max-width: 640px)');
+  const width = narrow ? 420 : 900;
+  const height = narrow ? 280 : 300;
+  const pad = narrow ? { left: 50, right: 16, top: 22, bottom: 40 } : { left: 58, right: 26, top: 22, bottom: 44 };
   const maxTime = report.cutoffSeconds;
   const values = report.market.points.map((point) => point.multiple);
   const minValue = Math.min(...values);
@@ -47,15 +50,15 @@ export function PriceChart({ report, currentTime, scope }: { report: ReplayRepor
     <figure className="price-card" aria-labelledby={titleId}>
       <div className="chart-header">
         <div>
-          <p className="eyebrow">Synthetic price path</p>
+          <p className="overline">Synthetic price path · multiple of call price</p>
           <h2 id={titleId}>Call high, then the fade</h2>
         </div>
-        <div className="price-readout">
-          <span>{formatMultiple(nowMultiple)}</span>
-          <span className="muted">at {formatElapsed(currentTime)}</span>
-        </div>
+        <p className="price-readout">
+          <span className="readout-value">{formatMultiple(nowMultiple)}</span>
+          <span className="readout-meta">at {formatElapsed(currentTime)}</span>
+        </p>
       </div>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Synthetic token multiple replay. Current multiple ${formatMultiple(nowMultiple)} at ${formatElapsed(currentTime)}.`}>
+      <svg className="price-svg" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Synthetic token multiple replay. Current multiple ${formatMultiple(nowMultiple)} at ${formatElapsed(currentTime)}.`}>
         {[0, 0.25, 0.5, 0.75, 1].map((ratio) => {
           const yy = pad.top + ratio * (height - pad.top - pad.bottom);
           return (
