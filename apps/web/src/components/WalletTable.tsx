@@ -18,27 +18,28 @@ export function WalletTable({ report, snapshot, currentTime, selectedWalletId, o
   const titleId = scoped('wallet-table-title', scope);
 
   return (
-    <section className="table-panel" aria-labelledby={titleId}>
-      <div className="section-heading-row">
+    <section className="panel table-panel" aria-labelledby={titleId}>
+      <div className="panel-heading with-aside">
         <div>
-          <p className="eyebrow">Accessible replay table</p>
+          <p className="overline">Accessible replay table · {report.wallets.length} rows</p>
           <h2 id={titleId}>Same accounting, row by row</h2>
         </div>
-        <div className="totals-audit" data-testid={scoped('state-total-check', scope)}>
+        <div className={`totals-audit ${totalsAgree ? 'tone-positive' : 'tone-negative'}`} data-testid={scoped('state-total-check', scope)}>
           {totalsAgree ? 'Totals agree' : 'Totals mismatch'} · <span data-testid={scoped('current-state-total', scope)}>{snapshot.totalStateCount}</span> classified of <span data-testid={scoped('current-entered-count', scope)}>{snapshot.enteredCount}</span> entered
         </div>
       </div>
       <div className="table-scroll" tabIndex={0} aria-label="Scrollable wallet accounting table">
         <table>
+          <caption className="visually-hidden">Wallet accounting at the current replay time</caption>
           <thead>
             <tr>
-              <th>Wallet</th>
-              <th>Entry</th>
-              <th>State now</th>
-              <th>Spent</th>
-              <th>Returned</th>
-              <th>Inventory</th>
-              <th>First recovery</th>
+              <th scope="col">Wallet</th>
+              <th scope="col">Entry</th>
+              <th scope="col">State now</th>
+              <th scope="col" className="num">Spent</th>
+              <th scope="col" className="num">Returned</th>
+              <th scope="col" className="num">Inventory</th>
+              <th scope="col" className="num">First recovery</th>
             </tr>
           </thead>
           <tbody>
@@ -56,17 +57,17 @@ export function WalletTable({ report, snapshot, currentTime, selectedWalletId, o
                   </th>
                   <td>{row.firstBuyElapsedSeconds === null ? '—' : formatElapsed(row.firstBuyElapsedSeconds)}</td>
                   <td>{accounting ? <StateBadge state={accounting.state} /> : <StateBadge state="pending" />}</td>
-                  <td>{accounting ? `${formatSol(accounting.purchasedLamports)}` : '—'}</td>
-                  <td>{accounting ? `${formatSol(accounting.proceedsLamports)}` : '—'}</td>
-                  <td>{accounting ? `${accounting.inventoryUnits} units` : '—'}</td>
-                  <td>{accounting?.firstRecoverySecond !== undefined && accounting?.firstRecoverySecond !== null ? formatElapsed(accounting.firstRecoverySecond) : '—'}</td>
+                  <td className="num">{accounting ? `${formatSol(accounting.purchasedLamports)}` : '—'}</td>
+                  <td className="num">{accounting ? `${formatSol(accounting.proceedsLamports)}` : '—'}</td>
+                  <td className="num">{accounting ? `${accounting.inventoryUnits} units` : '—'}</td>
+                  <td className="num">{accounting?.firstRecoverySecond !== undefined && accounting?.firstRecoverySecond !== null ? formatElapsed(accounting.firstRecoverySecond) : '—'}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      <p className="table-note">States use exact integer lamport comparisons. Zero inventory does not imply cost recovery.</p>
+      <p className="panel-note">States use exact integer lamport comparisons. Zero inventory does not imply cost recovery.</p>
     </section>
   );
 }

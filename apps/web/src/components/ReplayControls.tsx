@@ -1,4 +1,5 @@
 import { formatElapsed } from '../lib/format';
+import { IconPause, IconPlay } from './Icons';
 
 interface ReplayControlsProps {
   currentTime: number;
@@ -16,7 +17,8 @@ export function ReplayControls({ currentTime, maxTime, playing, speed, onScrub, 
     <section className="controls-panel" aria-label="Replay controls">
       <div className="transport-row">
         <button type="button" className="play-button" data-testid="play-pause" onClick={onTogglePlay} aria-label={playing ? 'Pause replay' : 'Play replay'}>
-          {playing ? 'Pause' : 'Play'}
+          {playing ? <IconPause size={18} /> : <IconPlay size={18} />}
+          <span>{playing ? 'Pause' : 'Play'}</span>
         </button>
         <div className="time-display">
           <span data-testid="current-time-label">{formatElapsed(currentTime)}</span>
@@ -43,7 +45,8 @@ export function ReplayControls({ currentTime, maxTime, playing, speed, onScrub, 
         value={Math.floor(currentTime)}
         onChange={(event) => onScrub(Number(event.target.value))}
       />
-      <div className="checkpoint-row" aria-label="Checkpoint jumps">
+      <div className="checkpoint-row" role="group" aria-label="Checkpoint jumps">
+        <span className="row-label">Jump to</span>
         <button type="button" data-testid="jump-high" className="chip-button" onClick={() => jump(3600)}>High +1h</button>
         <button type="button" data-testid="jump-24h" className="chip-button" onClick={() => jump(86_400)}>24h</button>
         <button type="button" data-testid="jump-week" className="chip-button" onClick={() => jump(604_800)} disabled={maxTime < 604_800}>7d</button>

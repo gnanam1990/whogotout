@@ -15,19 +15,23 @@ export function WalletGrid({ report, snapshot, currentTime, selectedWalletId, on
   const snapshotStates = new Map(snapshot.wallets.map((wallet) => [wallet.walletId, wallet]));
   const titleId = scoped('wallet-grid-title', scope);
   return (
-    <section className="wallet-canvas" aria-labelledby={titleId}>
-      <div className="section-heading-row">
-        <div>
-          <p className="eyebrow">100 observed wallets</p>
-          <h2 id={titleId}>Every dot keeps its meaning</h2>
-        </div>
-        <div className="legend" aria-label="Wallet state legend">
-          {(Object.keys(stateLabels) as WalletState[]).map((state) => (
-            <span key={state} className="legend-item"><i className={`legend-dot legend-${state}`} aria-hidden="true" />{stateLabels[state]}</span>
-          ))}
-          <span className="legend-item"><i className="legend-dot legend-pending" aria-hidden="true" />Not entered</span>
-        </div>
+    <section className="panel wallet-canvas" aria-labelledby={titleId}>
+      <div className="panel-heading">
+        <p className="overline">{report.wallets.length} observed wallets · one cell each</p>
+        <h2 id={titleId}>Every dot keeps its meaning</h2>
       </div>
+      <ul className="legend" aria-label="Wallet state legend">
+        {(Object.keys(stateLabels) as WalletState[]).map((state) => (
+          <li key={state} className="legend-item">
+            <i className={`legend-swatch run-${state}`} aria-hidden="true">{stateCodes[state]}</i>
+            {stateLabels[state]}
+          </li>
+        ))}
+        <li className="legend-item">
+          <i className="legend-swatch run-pending" aria-hidden="true">·</i>
+          Not entered
+        </li>
+      </ul>
       <div className="wallet-grid" data-testid={scoped('wallet-grid', scope)} role="group" aria-label="Wallet state grid">
         {report.wallets.map((row) => {
           const entered = row.firstBuyElapsedSeconds !== null && currentTime >= row.firstBuyElapsedSeconds;
@@ -51,6 +55,7 @@ export function WalletGrid({ report, snapshot, currentTime, selectedWalletId, on
           );
         })}
       </div>
+      <p className="panel-note">Select a cell to open that wallet’s receipt. The accounting table holds the same rows.</p>
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import { explainWalletAccounting, type ReplayReport, type ReplaySnapshot } from '@whogotout/core';
 import { formatElapsed, formatSol, scoped } from '../lib/format';
+import { IconCopy } from './Icons';
 import { StateBadge } from './StateBadge';
 
 interface WalletEvidenceProps {
@@ -26,11 +27,11 @@ export function WalletEvidence({ report, snapshot, walletId, currentTime, scope 
   if (!row) return null;
 
   return (
-    <aside className="evidence-panel" data-testid={scoped('wallet-evidence', scope)} aria-labelledby={titleId}>
-      <div className="evidence-header">
+    <aside className="panel evidence-panel" data-testid={scoped('wallet-evidence', scope)} aria-labelledby={titleId}>
+      <div className="panel-heading with-aside">
         <div>
-          <p className="eyebrow">Wallet evidence</p>
-          <h2 id={titleId}>{row.walletId}</h2>
+          <p className="overline">Wallet receipt</p>
+          <h2 id={titleId} className="mono-title">{row.walletId}</h2>
         </div>
         {snap ? <StateBadge state={snap.state} /> : <StateBadge state="pending" />}
       </div>
@@ -46,22 +47,22 @@ export function WalletEvidence({ report, snapshot, walletId, currentTime, scope 
             <div><dt>Last state change</dt><dd>{snap.accounting.lastStateChangeSecond !== undefined && snap.accounting.lastStateChangeSecond !== null ? formatElapsed(snap.accounting.lastStateChangeSecond) : '—'}</dd></div>
           </dl>
           <div className="evidence-actions">
-            <button type="button" className="secondary-action small" onClick={copyMint}>Copy mint</button>
+            <button type="button" className="secondary-action small" onClick={copyMint}><IconCopy size={15} />Copy mint</button>
             <span className="evidence-time">Evidence through {formatElapsed(Math.min(currentTime, report.cutoffSeconds))}</span>
           </div>
-          <h3>Included events</h3>
+          <h3 className="subhead">Included events</h3>
           <div className="table-scroll compact" tabIndex={0} aria-label={`Events for ${row.walletId}`}>
             <table data-testid={scoped('wallet-events-table', scope)}>
               <thead>
-                <tr><th>Time</th><th>Side</th><th>Units</th><th>Net SOL</th><th>Evidence</th></tr>
+                <tr><th scope="col">Time</th><th scope="col">Side</th><th scope="col" className="num">Units</th><th scope="col" className="num">Net SOL</th><th scope="col">Evidence</th></tr>
               </thead>
               <tbody>
                 {snap.accounting.events.map((event) => (
                   <tr key={`${event.signature}-${event.elapsedSeconds}`}>
                     <td>{formatElapsed(event.elapsedSeconds)}</td>
-                    <td>{event.side}</td>
-                    <td>{event.units}</td>
-                    <td>{formatSol(event.netLamports)}</td>
+                    <td><span className={`side-tag side-${event.side}`}>{event.side}</span></td>
+                    <td className="num">{event.units}</td>
+                    <td className="num">{formatSol(event.netLamports)}</td>
                     <td>{event.explorerUrl ? <a href={event.explorerUrl} target="_blank" rel="noreferrer">Explorer</a> : <span className="synthetic-tag">Synthetic</span>}</td>
                   </tr>
                 ))}
